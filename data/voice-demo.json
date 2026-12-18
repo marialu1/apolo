@@ -1,0 +1,15 @@
+{
+ "meta": {"name": "Neutral demo Voice Book", "status": "example only: a real company keeps its own, privately"},
+ "limits": {"emoji_allowed": false, "chat_message_max_words": 100, "chat_messages_per_turn_max": 3, "email_block_max_words": 80, "exclamations_per_message_max": 1},
+ "banned": [{"id": "B1", "pattern": "company policy|against policy", "why": "Do not hide behind policy. Explain what really happens.", "src": "demo"}],
+ "avoid": [
+  {"id": "A1", "pattern": "\\bunfortunately\\b", "why": "Put what can be done first.", "use": "What I can do is ...", "src": "demo"},
+  {"id": "A2", "pattern": "\\byou (must|have to|need to)\\b", "why": "Sounds like an order.", "use": "It would help me if you could ...", "src": "demo"}
+ ],
+ "never_to_customer": [{"id": "N1", "pattern": "\\binternal score\\b", "why": "An internal measure. Never mention it.", "src": "demo"}],
+ "swaps": [{"from": "you must", "to": "it would help me if you could"}, {"from": "Unfortunately", "to": "I want to be transparent:"}],
+ "acknowledge_markers": ["sorry", "understand", "thank you", "happy to", "absolutely"],
+ "negative_markers": ["cannot", "can't", "unable to", "not possible"],
+ "alternative_markers": ["what i can do", "i can offer", "instead", "would you prefer", "happy to"],
+ "rule_tags_required_for": "\\d+(\\.\\d+)?\\s?(%|USD|GBP|EUR|days?|hours?)"
+}

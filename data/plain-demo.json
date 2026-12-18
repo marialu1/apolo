@@ -1,0 +1,9 @@
+{
+ "meta": {"name": "Neutral demo plain-language book", "status": "example only: a real company keeps its own, privately"},
+ "limits": {"sentence_max_words": 15, "severity": "warn"},
+ "avoid": [
+  {"id": "P1", "pattern": "\\bin order to\\b", "why": "Longer than it needs to be.", "use": "to", "severity": "warn"},
+  {"id": "P2", "pattern": "\\bmake sure (that )?\\b", "why": "Say the action.", "use": "check ... / confirm ...", "severity": "warn"}
+ ],
+ "acronyms": {"pattern": "\\b[A-Z]{2,6}\\b", "severity": "error", "ignore": ["OK", "AND", "OR", "IF", "TO", "THE", "NO", "ONLY"], "skip_lines_matching": "::"}
+}

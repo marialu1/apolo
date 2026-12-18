@@ -1,0 +1,16 @@
+{
+  "name": "apolo",
+  "description": "A decision guide for customer support: one question at a time, until a step-by-step answer.",
+  "scripts": {
+    "build": "python3 tools/build.py data/demo.json dist/guide.html",
+    "validate": "python3 tools/validate_data.py data/demo.json",
+    "test:data": "python3 -m unittest discover -s tests",
+    "test:browser": "node tests/walk_all_paths.js dist/guide.html 30",
+    "test:search": "node tests/search_eval.js dist/guide.html data/search-eval-demo.json --min 0.75",
+    "test": "npm run validate && npm run test:data && npm run build && python3 tools/graph_check.py dist/guide.html && npm run test:browser && npm run test:search",
+    "build:demo": "python3 tools/build.py data/demo.json demo/index.html"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

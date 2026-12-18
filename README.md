@@ -1,58 +1,76 @@
-# Apolo: decision guide (pilot, demo)
+# Apolo
 
-**A decision guide for customer-care agents: one question at a time, from a customer case to the right action.** This repository holds a small **fictional demo** of how it works.
+**A decision guide for customer support, and the method behind it.** The agent answers one question at a time. The guide leads to one answer with the steps to follow, what to say to the customer, and where the rule comes from.
 
-![Apolo demo: a black answer card with the action, steps, wording and source](docs/preview.png)
+<p>
+  <img src="docs/img/demo-question.png" width="300" alt="A question card with three options">
+  <img src="docs/img/demo-answer.png" width="300" alt="An answer card with steps, a lookup and the next step">
+</p>
 
-**[Open the live demo](https://marialu1.github.io/apolo-pilot-demo/)** · the shop, the articles and the rules in it are invented. The real guide, its sources and its code are not published, and nothing here comes from a real company.
+**[Open the live demo](https://marialu1.github.io/apolo-pilot-demo/demo/)** · every shop, article and rule in it is invented. This repository holds the engine, the method, the checks and a fictional demo. It holds no organisation's content and no customer data.
 
 ## The problem
 Policy articles are long, written as documents instead of steps, and they change. An agent in the middle of a case needs the right action, who it goes to, the steps and the words to use.
 
 ## How it thinks
-White cards ask a question. Black cards answer with one action, who it goes to, the steps, the wording and the source. Search works by describing the situation.
-
-**Source first.** Every answer has to come from an article, with its version. If it does not, it says **"to confirm"** out loud and asks a question instead of inferring.
+White cards ask a question. Black cards answer with one action, one owner, short steps and the customer wording. **Source first:** an answer comes from an article, with its id and version. Where there is no source, the card says "to confirm" out loud and asks the owner. It never infers.
 
 ```mermaid
 flowchart LR
-  A[Articles] --> B[(One spreadsheet<br/>cards, sources, rules)]
-  B --> C[Build script<br/>+ automated checks]
-  C --> D[One web page]
-  C --> E[Browser side panel]
-  H{{A person approves<br/>every content change}} --> B
+  KB[Source articles] --> INV[Inventory + diagram of the source<br/>docs/METHOD.md]
+  INV --> SHEET[(Spreadsheet<br/>source of truth)]
+  SHEET -->|export| JSON[data/*.json]
+  JSON --> VAL[validate_data.py<br/>plain_lint.py, repeat_lint.py, voice_lint.py]
+  VAL -->|ok| BUILD[build.py]
+  ENGINE[engine/: JS, CSS, HTML] --> BUILD
+  BUILD --> HTML[one HTML file<br/>no server, no network]
+  HTML --> WALK[random walks in a real browser]
+  JSON --> DIAG[mermaid_from_D.py]
+  DIAG --> CMP{same as the<br/>diagram of the source?}
 ```
 
-```text
-answer_card(id):
-  if card.source is missing and not card.to_confirm -> the build fails   # no source, no card
-  show action, owner, steps, customer wording, and the source (article + version)
+## What this repository shows
 
-build():
-  read the sheet -> run checks -> generate the page and the side panel
-  # no AI calls while the agent works; plain JavaScript in the browser
-```
+| Skill | Where to look |
+|---|---|
+| **Process analysis and information design**: long, overlapping articles turned into one decision path | [`docs/METHOD.md`](docs/METHOD.md) |
+| **Data modelling**: cards, links, notes, templates as separate tables | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| **Front-end engineering**: a framework-free engine in vanilla JavaScript with local search | [`engine/`](engine/) |
+| **Data validation and quality gates**: rules that came from real bugs | [`tools/validate_data.py`](tools/validate_data.py), [`tests/test_validate.py`](tests/test_validate.py) |
+| **Language checks**: plain language, repeated questions, tone of voice, each driven by a JSON book | [`tools/plain_lint.py`](tools/plain_lint.py), [`tools/repeat_lint.py`](tools/repeat_lint.py), [`tools/voice_lint.py`](tools/voice_lint.py) |
+| **Test automation**: random walks through the guide in a real browser (Playwright), and a search-quality evaluation | [`tests/walk_all_paths.js`](tests/walk_all_paths.js), [`tests/search_eval.js`](tests/search_eval.js) |
+| **Build pipeline and CI**: data in, validated guide out, on every push | [`tools/build.py`](tools/build.py), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| **Visualisation**: a diagram of the guide generated from the data and compared with the diagram of the source | [`tools/mermaid_from_D.py`](tools/mermaid_from_D.py) |
+| **Decisions**: why things are the way they are | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 
-## Structure
-```text
-apolo-pilot-demo/
-├── index.html        the demo: white question cards, black answer cards, search
-├── apolo-data.js     the invented cards (stands in for the spreadsheet)
-├── apolo-checks.js   7 checks on the data
-└── docs/preview.png
+## Tech stack
+| Layer | Tools |
+|---|---|
+| Guide engine | JavaScript (vanilla), HTML, CSS: one file, no framework, no network requests |
+| Data | JSON, exported from a spreadsheet that is the source of truth |
+| Build and checks | Python 3 (standard library only) |
+| Browser tests | Node.js, Playwright |
+| Diagrams and docs | Mermaid, Markdown |
+| Delivery | Git, GitHub Actions |
+
+## Quick start
+```bash
+npm install                      # installs Playwright
+npx playwright install chromium
+npm test                         # validate data, unit tests, build, walk the guide, evaluate search
+npm run build:demo               # writes demo/index.html
 ```
 
 ## Quality
-Run `node apolo-checks.js` (7 checks, all pass):
-- every option points to a card that exists, and no card is unreachable;
-- every answer has an action, an owner, steps and wording;
-- **no source, no card:** every answer has a source or says "to confirm";
-- every source names the article and its version.
-
-The demo includes one deliberate "to confirm" card, so you can see what a gap looks like.
+- `python3 tools/validate_data.py data/demo.json`: links point somewhere, every question has 2 to 5 outputs, every card is reachable, every `<<tag>>` has a rule.
+- 60 unit tests for the validators and linters (`python3 -m unittest discover -s tests`).
+- Random walks through the built guide in a real browser: fails on an empty screen or a console error.
+- Search evaluation: a list of phrases an agent would say, with the cards that should answer them.
 
 ## Limits
-- **A pilot, not a finished product.** The real one covers one area only (service failure).
-- Where it helps, from my own use and **not measured**: finding the solution, following the steps and the process, and getting new colleagues started. I claim no time or money saved.
-- One maintainer. Not a company-wide tool, and no company approval exists for it.
-- This demo has 7 invented cards. It shows the interaction and the rules, not the size or content of the real guide.
+- The data in this repository is fictional and small. It shows how the guide works, not the size or content of a real one.
+- **Time saved has not been measured** and is not claimed.
+- The engine has no accounts or storage. It keeps the path in memory and sends nothing anywhere.
+
+## How this was built
+Designed and directed by **Maria Luís Martins**: the problem, the rules, the structure and the method. **Claude Code** wrote most of the code and tests under her direction, and every change was reviewed against the source before it counted.

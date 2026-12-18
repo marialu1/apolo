@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apolo</title>
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#666;--line:#e4e4e4;--soft:#f5f5f5;--chip:#ececec;--fill:#fff0a0;--fill-ink:#3d3300;--ok:#1e5b43;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:18px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+header h1{font-size:1rem;font-weight:700;margin:0}
+header h1 button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.welcome{padding:26px 0 10px}
+.welcome .kick{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.welcome h2.q{font-size:clamp(2.6rem,10vw,4rem);margin:6px 0 6px}
+.welcome .hint{max-width:34em}
+.welcome h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:30px 0 10px}
+.wpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.wc small{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;font-weight:600;margin-bottom:6px}
+.wc b{display:block;font-size:1.15rem;line-height:1.25;letter-spacing:-.01em}
+.wc p{margin:6px 0 0;font-size:.95rem;opacity:.8}
+.wc.a{background:var(--ink);color:#fff;border-color:var(--ink)}
+.welcome .opts{margin-top:0}
+.welcome .wp{margin:0;max-width:36em;font-size:1.05rem}
+.welcome .opt{cursor:default}
+.welcome .opt:hover{background:none}
+.welcome .tbcx{background:var(--fill);color:var(--fill-ink);padding:0 5px;border-radius:3px}
+.welcome .go{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.welcome .go span{color:var(--muted);font-size:.9rem}
+@media(max-width:520px){.wpair{grid-template-columns:1fr}}
+.fl{margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.fl-p{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.fl-p .bar{flex:1;height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.fl-p .bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.fl-p b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.bt .bth{display:flex;gap:12px;align-items:flex-start}
+.bt .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-weight:700;font-size:.9rem}
+.bt .tx{flex:1;min-width:0;font-size:1.02rem}
+.bt.cur{border:2px solid var(--ink);padding:14px 15px}
+.bt.cur .n{background:var(--ink);color:#fff}
+.bt.cur .tx{font-size:1.18rem;font-weight:500}
+.bt.done .n{background:var(--ok);color:#fff}
+.bt.done .tx{color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt .sl{display:none}
+.bt.up{background:var(--soft);border-color:transparent}
+.bt.up .tx{color:var(--muted)}
+.bt .re{flex:none;font:inherit;font-size:.82rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:2px 4px}
+.lane{margin-top:14px}
+.lane .lh{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.bt .go2{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bc{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff}
+.bc h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.bc label{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:1.02rem}
+.bc label:first-of-type{border-top:0}
+.bc input{width:20px;height:20px;accent-color:var(--ink)}
+.bt.skip{background:var(--soft);border-color:transparent;opacity:.55}
+.bt.skip .n{background:var(--chip);color:var(--muted)}
+.bt.skip .tx{color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bt.skip .na{flex:none;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:#fff}
+.go2 .btn{font-size:.95rem}
+.own-p{margin:10px 0 0}
+.own-p .how{margin-top:0}
+.jchip{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0;font-size:.9rem;color:var(--muted)}
+.jchip b{background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;font-weight:600;font-size:.82rem}
+.dol{display:flex;flex-direction:column;gap:6px;counter-reset:dr;margin-top:8px}
+.dor{counter-increment:dr}
+.dor>.lupa{display:flex;width:100%;margin:0;border-radius:10px;padding:11px 12px;font-size:.98rem;font-weight:500;background:var(--soft);border-color:transparent;color:var(--ink)}
+.dor>.lupa::before{content:counter(dr);flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:.75rem;font-weight:700;margin-right:2px}
+.dor>.lupa::after{content:'\25be';margin-left:auto;color:var(--muted)}
+.dor>.lupa[aria-expanded="true"]{background:var(--ink);color:#fff}
+.dor>.lupa[aria-expanded="true"]::before{background:#fff;color:var(--ink)}
+.dor>.lupa.chk{background:var(--fill);color:var(--fill-ink);border-color:#e3d067}
+.dor>.lupa .lt{white-space:normal;flex:1;text-align:left}
+.exc{margin-top:8px}
+.exc>summary{cursor:pointer;font-size:.9rem;color:var(--muted);padding:6px 0;list-style:none}
+.exc>summary::before{content:'\25b8  '}
+.exc[open]>summary::before{content:'\25be  '}
+.exc .dol{counter-reset:dr}
+.refd{border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin-top:14px}
+.refd>summary{cursor:pointer;padding:10px 0;font-weight:600;list-style:none}
+.refd>summary::before{content:'\25b8  ';color:var(--muted)}
+.refd[open]>summary::before{content:'\25be  '}
+.flt{background:none;border:0;padding:0;font:inherit;font-size:.88rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+.fb{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.fb h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.fb select,.fb textarea{display:block;width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #cfcfcf;border-radius:8px;margin-bottom:8px;background:#fff;color:var(--ink)}
+.fb textarea{min-height:84px;resize:vertical}
+.fb .fn{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.fb .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+html.compact body{font-size:14px;line-height:1.4}
+html.compact .wrap{padding:8px 12px 36px}
+html.compact header{padding-bottom:6px}
+html.compact header span{font-size:.75rem}
+html.compact .hdr-sw{font-size:.74rem;padding:2px 8px;margin-left:6px}
+html.compact .trail{margin:8px 0 2px;font-size:.8rem;min-height:1.1em}
+html.compact h2.q{font-size:1.28rem;margin:4px 0 6px;line-height:1.15}
+html.compact .hint,html.compact .meta{font-size:.88rem;margin:0 0 8px}
+html.compact .cat{padding:4px 10px;font-size:.85rem;margin:2px 0 6px}
+html.compact .opt{padding:9px 4px;gap:10px}
+html.compact .opt .l{font-size:.98rem}
+html.compact .opt .s{font-size:.82rem}
+html.compact .key{flex-basis:22px;height:22px;font-size:.8rem}
+html.compact .bt{padding:8px 10px}
+html.compact .bt.cur{padding:10px 11px}
+html.compact .bt .tx{font-size:.9rem}
+html.compact .bt.cur .tx{font-size:1rem}
+html.compact .bt .n{width:22px;height:22px;font-size:.78rem}
+html.compact .next{font-size:.92rem;padding:9px 13px}
+html.compact .sayc{padding:6px 6px 6px 10px}
+html.compact .sayc .pv,html.compact .sayc.open .pv{font-size:.88rem}
+html.compact .dor>.lupa{padding:7px 10px;font-size:.88rem}
+html.compact .lane{margin-top:10px}
+html.compact .fl-p{font-size:.8rem}
+html.compact .kbd{display:none}
+html.compact .welcome{padding:6px 0 4px}
+html.compact .welcome h2.q{font-size:2rem}
+html.compact .welcome h3{margin:18px 0 6px}
+html.compact .welcome .wp{font-size:.95rem}
+html.compact .wc{padding:10px 12px}
+html.compact .wc b{font-size:1rem}
+html.compact .tdone,html.compact .tbar{font-size:.85rem;padding:6px 10px}
+html.compact .bys-notes,html.compact .gk{font-size:.9rem}
+.tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;margin:12px 0 0;font-size:.95rem}
+.tbar[hidden]{display:none}
+.tbar b{font-variant-numeric:tabular-nums;font-size:1.15rem}
+.tbar button{margin-left:auto;font:inherit;font-size:.85rem;background:none;border:1px solid #888;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+.tdone{background:var(--ok);color:#fff;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.98rem}
+.tdone b{font-variant-numeric:tabular-nums}
+.src{margin:18px 0 0;font-size:.85rem;color:var(--muted)}
+.src b{font-weight:600;color:var(--ink)}
+.tform{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tform input{flex:1 1 240px;min-width:0;font:inherit;font-size:1rem;padding:11px 12px;border:1px solid #cfcfcf;border-radius:8px}
+.tlog{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+.tlog th,.tlog td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tlog th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tlog td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tscroll{overflow-x:auto}
+header span{color:var(--muted);font-size:.85rem}
+.trail{min-height:1.4em;margin:14px 0 4px;color:var(--muted);font-size:.95rem}
+.trail b{color:var(--ink);font-weight:600}
+.trail button{background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+h2.q{font-size:clamp(1.65rem,4.2vw,2.25rem);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:8px 0 10px}
+.cat{display:inline-flex;gap:10px;align-items:center;background:var(--soft);border-radius:8px;padding:8px 14px;margin:4px 0 10px;font-size:1.05rem}
+.cat span{color:var(--muted)}
+.meta{color:var(--muted);font-size:1rem;margin:0 0 14px}
+.hint{color:var(--muted);margin:0 0 16px;font-size:1.1rem}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 24px;flex-wrap:wrap}
+.head h2.q{flex:1 1 340px}
+.nx{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-top:12px;max-width:100%}
+.next{font:inherit;font-weight:600;font-size:1.05rem;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:13px 20px;cursor:pointer;text-align:left;max-width:380px}
+.next:hover{opacity:.88}
+.nx .nh{font-size:.88rem;color:var(--muted);text-align:right;max-width:300px}
+.opts{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:8px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 8px;font:inherit;color:inherit;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.key{flex:0 0 30px;height:30px;display:grid;place-items:center;background:var(--chip);border-radius:50%;font-weight:700;font-size:1rem}
+.opt .l{font-weight:500;font-size:1.2rem;line-height:1.25;display:block}
+.opt .s{color:var(--muted);font-size:1rem;display:block;margin-top:2px}
+.steps{margin:12px 0 14px;padding:0;list-style:none;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 48px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:var(--chip);border-radius:50%;font-size:1.05rem;font-weight:700}
+.st{font-size:1.2rem;line-height:1.42;font-weight:400}
+.st strong,.nb strong,.say strong{font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.mailrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.95rem}
+.mailrow .lab{color:var(--muted)}
+.mailrow select{font:inherit;font-size:.95rem;padding:7px 10px;border:1px solid #cfcfcf;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.btn{font:inherit;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn[disabled]{opacity:.35;cursor:default}
+.lupa{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 10px;font:inherit;font-size:.82rem;font-weight:500;line-height:1;padding:5px 11px 5px 8px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:#444;cursor:pointer;vertical-align:.12em;max-width:min(340px,calc(100vw - 112px))}
+.lupa:hover{background:var(--chip);color:var(--ink)}
+.lupa[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lupa.chk{background:var(--fill);border-color:#e3d067;color:var(--fill-ink)}
+.lupa .ic{display:inline-flex;flex:none}
+.lupa .ic svg{width:14px;height:14px}
+.lupa .lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.how1{margin-top:8px}
+.lnk{background:none;border:0;padding:4px 0;font:inherit;font-size:.95rem;color:var(--muted);cursor:pointer}
+.lnk:hover{color:var(--ink);text-decoration:underline}
+.todo{color:var(--muted);font-size:.95rem}
+.pre{margin:10px 0 0;padding:12px 14px;background:var(--soft);border-radius:8px;white-space:pre-wrap;font-size:.95rem;max-height:280px;overflow:auto}
+.pre mark{background:var(--fill);color:var(--fill-ink);padding:0 3px;border-radius:3px}
+.say{margin:12px 0 0;padding:12px 14px;background:var(--soft);border-radius:8px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.say .t{white-space:pre-wrap;font-size:1.02rem;flex:1}
+.say .btn{flex:none}
+.say .sl{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sayc{margin:10px 0 0;display:flex;align-items:center;gap:10px;border:0;border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:8px 8px 8px 12px;background:var(--soft)}
+.cpy{flex:none;font:inherit;font-size:.8rem;font-weight:600;background:#fff;color:var(--ink);border:1px solid #cfcfcf;border-radius:6px;padding:3px 10px;cursor:pointer}
+.cpy:hover{background:var(--chip)}
+.sayc .pv::before{content:'\201C'}
+.sayc .pv::after{content:'\201D'}
+.sayc .pv{font-style:italic}
+.sayc .lb{flex:none;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sayc .pv{flex:1;min-width:0;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.sayc.open,.scripts-open .sayc{align-items:flex-start}
+.sayc.open .pv,.scripts-open .sayc .pv{white-space:pre-wrap;overflow:visible}
+.sayc .btn{flex:none;padding:6px 12px;font-size:.9rem}
+.sayc .tg{flex:none;background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:6px 6px}
+@media(max-width:520px){.sayc{flex-wrap:wrap}.sayc .lb{flex:1}.sayc .pv{order:3;flex:1 0 100%}header{flex-wrap:wrap;gap:6px}}
+.hdr-sw{background:none;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:.82rem;padding:3px 10px;color:var(--muted);cursor:pointer;margin-left:12px}
+.hdr-sw[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.how{margin:12px 0 0;padding:14px 16px;border-left:3px solid #cfcfcf;background:#fafafa;font-size:1rem}
+.how h4{margin:0 0 6px;font-size:.95rem;font-weight:700}
+.how .blk+.blk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.nb{counter-reset:n}
+.nb p{margin:0 0 6px}
+ol.ns{list-style:none;padding:0;margin:6px 0}
+ol.ns>li{counter-increment:n;position:relative;padding:4px 0 4px 34px}
+ol.ns>li::before{content:counter(n);position:absolute;left:0;top:3px;width:24px;height:24px;display:grid;place-items:center;background:var(--chip);border-radius:50%;font-size:.8rem;font-weight:700}
+.rows{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:6px 16px;margin:8px 0}
+.rows dt{font-weight:600;font-size:.95rem}
+.rows dd{margin:0}
+.seg{display:inline-flex;margin:2px 0 8px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.95rem;font-weight:600;border:0;background:var(--bg);padding:7px 16px;cursor:pointer;border-right:1px solid var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lookup{margin:10px 0;padding:12px 14px;background:var(--soft);border-radius:8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.lookup label{font-weight:600;font-size:.95rem}
+.lookup input{font:inherit;padding:8px 10px;border:1px solid #cfcfcf;border-radius:6px;min-width:200px}
+.lookup .res{font-weight:700;font-size:1.15rem;letter-spacing:.02em}
+.tbc{display:block;margin-top:8px}
+mark.fill{background:var(--fill);color:var(--fill-ink);padding:2px 6px;border-radius:3px;font-size:.92rem}
+.ph{background:var(--fill);color:var(--fill-ink);padding:0 4px;border-radius:3px}
+.gl{border-bottom:1px dotted #aaa;cursor:help}
+a{color:var(--ink)}
+.media img,.media video{max-width:100%;border-radius:8px;margin-top:8px}
+#tip{position:fixed;z-index:20;max-width:320px;background:var(--ink);color:#fff;padding:9px 12px;border-radius:6px;font-size:.9rem;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .08s}
+#tip.on{opacity:1}
+details.before{border:1px solid var(--line);border-radius:10px;margin:14px 0 6px;background:#fafafa}
+details.before>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:1rem}
+details.before>summary::-webkit-details-marker{display:none}
+details.before>summary b{font-weight:700}
+details.before>summary span{color:var(--muted);font-size:.92rem}
+details.before[open]>summary{border-bottom:1px solid var(--line)}
+details.before .bin{padding:14px 16px 6px}
+details.before .st{font-size:1.05rem}
+details.more{border-top:1px solid var(--line);margin-top:8px}
+details.more summary{cursor:pointer;font-weight:600;font-size:1rem;padding:12px 0;color:var(--muted)}
+details.more .in{padding:0 0 10px;font-size:1rem}
+details.more .in .n{margin-bottom:12px}
+details.more .in .n b{display:block;font-size:.95rem;margin-bottom:2px}
+.stuck{color:var(--muted);font-size:1rem;margin:8px 0 0}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.kbd{color:var(--muted);font-size:.85rem}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:540px){.rows{grid-template-columns:1fr;gap:0}.rows dd{margin-bottom:8px}.nx{align-items:stretch;width:100%}.next{max-width:none}.steps>li{padding-left:46px}}
+@media (prefers-reduced-motion:no-preference){#view{animation:in .15s ease-out}@keyframes in{from{opacity:.5}to{opacity:1}}}
+
+.pre{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--soft)}
+.pre h3{margin:0 0 4px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prebtn{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;margin-top:6px;cursor:pointer}
+.prebtn:hover{border-color:var(--ink)}
+.prebtn .tick::before{content:'\2610'}
+.prebtn .arr::before{content:'\2192'}
+.prebtn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prebtn[aria-pressed=true] .tick::before{content:'\2611'}
+.prebtn .h{color:var(--muted);font-weight:400;font-size:.88rem}
+.prebtn[aria-pressed=true] .h{color:#ccc}
+.prenote{display:flex;gap:10px;align-items:baseline;margin-top:6px;padding:8px 12px;font-size:.95rem;border:1px dashed var(--line);border-radius:10px;background:#fff}
+.prenote .inf::before{content:'\24D8'}
+.prenote .h{color:var(--muted);font-weight:400;font-size:.88rem}
+.sub{margin:18px 0 0;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mc{display:flex;flex-direction:column;gap:10px}
+.mc-lead{margin:0;font-size:1.02rem;font-weight:500}
+.mc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mc-t{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;display:flex;flex-direction:column;gap:2px}
+.mc-t span{font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mc-t b{font-weight:500;font-size:.95rem;line-height:1.3}
+.mc-not{padding:8px 12px;border-radius:10px;background:#fbeeee;color:#5c1f1f;font-size:.93rem}
+.mc-info{margin:0;font-size:.93rem}
+.mc-h{margin:4px 0 0;font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mc-todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mc-todo li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:.97rem}
+.mc-todo .bx{flex:none;width:18px;height:18px;margin-top:2px;border:2px solid #9a9a9a;border-radius:5px}
+.mc-todo li.done{background:var(--soft);color:var(--muted)}
+.mc-todo li.done .bx{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.mc-if{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid #cfcfcf;background:#fff;font-size:.93rem}
+.mc-if b{font-weight:600}
+.mc-facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.93rem}
+.mc-f em{font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mc-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.93rem}
+.mc-q>span{font-weight:600;margin-right:4px}
+.mc-q button{font:inherit;font-size:.88rem;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.mc-q button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mc-b[hidden],.mc-not[hidden]{display:none}
+.mc-b{display:flex;flex-direction:column;gap:10px}
+.mc-todo .tx{flex:1}
+.mc-cp{flex:none;margin-left:auto;font-size:.8rem;padding:4px 10px}
+.mc-ifout:empty{display:none}
+.mc-ifout{display:flex;flex-direction:column;gap:6px}
+
+.mc-ans{padding:10px 14px;border-left:3px solid var(--ink);background:#fff;font-size:1rem}
+.mc-ans[hidden]{display:none}
+.mc-more summary{cursor:pointer;font-size:.88rem;color:var(--muted)}
+.bys{border:0;border-radius:0;padding:0;margin:8px 0;background:none}
+.bys-more{margin-top:6px}
+.bys-more>summary{cursor:pointer;font-size:.88rem;color:var(--muted);padding:4px 0;list-style:none}
+.bys-more>summary::before{content:'\25b8  '}
+.bys-more[open]>summary::before{content:'\25be  '}
+.bys-more[open] .bys-notes{border:1px solid var(--line);border-radius:10px;padding:2px 12px;background:var(--soft);margin-top:2px}
+.cat{background:none!important;padding:0!important;font-size:.85rem!important;margin:2px 0 4px!important;color:var(--muted)}
+.cat b{font-weight:600;color:var(--ink)}
+.jb-d>summary{font-size:.88rem;color:var(--muted)}
+.bys-h{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bys-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prebtn.pill{display:inline-flex;gap:8px;align-items:center;width:auto;margin:0;border-radius:999px;padding:6px 12px;font-size:.92rem}
+.bys-exp p{margin:6px 2px 0;font-size:.88rem;color:var(--muted)}
+.bys-exp b{color:var(--ink);font-weight:600}
+.bys-notes{margin-top:6px}
+.bys .prenote{display:block;margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:.95rem}
+.bys-n{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:7px 2px;font:inherit;font-size:.93rem;color:inherit;cursor:pointer}
+.bys-n b{font-weight:500;flex:1}
+.bys-n .inf::before{content:'\24D8';color:var(--muted)}
+.bys-n .chev{color:var(--muted);font-size:.8rem;transition:transform .15s}
+.bys-n[aria-expanded=true] .chev{transform:rotate(180deg)}
+.bys-d{padding:0 2px 9px 26px;color:var(--muted);font-size:.9rem;line-height:1.4}
+.bys-d[hidden]{display:none}
+.jb{margin:6px 0 4px}
+.jb input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.jb input:focus{outline:none;border-color:var(--ink)}
+.jb-res{display:flex;flex-direction:column;margin-top:6px}
+.jb-res.scroll{max-height:300px;overflow:auto}
+.jb-r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-align:left;width:100%;font:inherit;font-size:.95rem;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 6px;cursor:pointer;color:inherit}
+.jb-r:hover{background:var(--soft)}
+.jb-t{font-weight:500}
+.jb-m{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.jb-none{color:var(--muted);font-size:.9rem;margin:8px 6px}
+.jb-d{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+.jb-d summary{cursor:pointer;font-size:.93rem;font-weight:500}
+.jumped{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border-radius:12px;background:var(--fill);color:var(--fill-ink);font-size:.93rem}
+.gk{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:2px 14px;background:var(--soft)}
+.gk .prenote{display:block;margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.gk .prenote:first-child{border-top:0}
+.gk .bys-d{padding:0 2px 10px 26px;color:inherit}
+
+.sov{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:56px 12px 12px}
+.sov[hidden]{display:none}
+.sbox{background:#fff;border-radius:16px;width:100%;max-width:720px;max-height:calc(100vh - 80px);overflow:auto;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.sbox input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+.sbox input:focus{outline:none}
+.jb-r{flex-wrap:wrap}
+.jb-r.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ink)}
+.jb-s{flex-basis:100%;display:block;color:var(--muted);font-size:.84rem;font-weight:400;line-height:1.35}
+.jb-t mark,.jb-s mark{background:var(--fill);color:var(--fill-ink);border-radius:3px;padding:0 1px}
+.jb-k{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-right:7px;color:var(--muted);font-weight:500;vertical-align:1px}
+.jb-g{display:block;padding:9px 6px;border-bottom:1px solid var(--line);background:var(--soft)}
+.bt{scroll-margin-top:76px}
+
+/* chat channel and sessions */
+.chatb{margin:10px 0 0}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.chh .lb{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.alt{font:inherit;font-size:.78rem;background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0}
+.cm{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
+.bub{flex:1;min-width:0;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:14px 14px 14px 4px;padding:8px 12px;white-space:pre-wrap;font-size:.98rem}
+.cm.sent .bub{opacity:.5}
+.cm.sent .cpy::after{content:' \2713'}
+.cm .cpy{margin-top:5px}
+.sess{margin:12px 0 0}
+.sess[hidden]{display:none}
+.stabs{display:flex;gap:6px;flex-wrap:wrap}
+.stab{flex:1 1 0;min-width:0;font:inherit;font-size:.82rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stab[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--ink);font-weight:600}
+.snd{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.snd summary{cursor:pointer}
+.snote{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.qchip{font:inherit;font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.qchip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--soft);font-weight:600}
+.qbody .n{margin:10px 0}
+.qcap{display:block;font-size:.8rem;color:var(--muted);margin-bottom:2px}
+.closing .n{margin:10px 0}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1><button type="button" id="logo" title="About Apolo">Apolo</button></h1><span><button class="hdr-sw" id="srch" type="button" title="Search everything (press /)">Search</button> <button class="hdr-sw" id="chan" type="button" aria-pressed="false" title="Show the chat version of every what-to-say, and 3 chat sessions">Chat</button> <button class="hdr-sw" id="dens" type="button" aria-pressed="false" title="Smaller text and tighter spacing">Compact</button> <button class="hdr-sw" id="scr" type="button" aria-pressed="false" title="Show every what-to-say script open">Scripts open</button> <span id="meta">prototype</span></span></header>
+  <div class="tbar" id="tbar" hidden></div>
+  <div class="sess" id="sess" hidden></div>
+  <div class="trail" id="trail"></div>
+  <main id="view"></main>
+  <div id="tip" role="tooltip"></div>
+  <div class="sov" id="sov" role="dialog" aria-modal="true" aria-label="Search" hidden><div class="sbox"><input id="sin" type="search" placeholder="Search anything: police report, on hold, refund, DS..." aria-label="Search"><div class="jb-res" id="sres" role="listbox"></div><p class="kbd" style="margin:8px 4px 0">↑ ↓ to move, Enter to open, Esc to close, / to search from anywhere.</p></div></div>
+</div>
+<script>
+/* the data is injected on the next line by tools/build.py */
+const D = {"cards": [{"id": 1, "type": "theme", "title": "Delivery problems", "text": "Late parcels, parcels marked delivered but missing, and parcels the carrier lost.", "cat": null, "override": null, "pre": []}, {"id": 2, "type": "question", "title": "What is wrong with the delivery?", "text": "Where to look: The order page, Shipping tab", "cat": null, "override": null}, {"id": 3, "type": "question", "title": "What does the carrier tracking say?", "text": "Where to look: Carrier tracking, last scan", "cat": null, "override": null}, {"id": 4, "type": "question", "title": "What is wrong with the item?", "text": "Where to look: The customer message and the photos", "cat": null, "override": null}, {"id": 5, "type": "answer", "title": "Apologise and give a new delivery estimate", "text": "1. Read the new estimate in the carrier tracking.\n2. Tell the customer the new estimate with the **new estimate message**.\nWhy: The parcel is still moving, so the carrier knows the date best.\nDestination: Customer", "cat": null, "override": null, "situations": ["the parcel is late but still moving", "where is my order", "delivery is taking longer than expected"]}, {"id": 6, "type": "answer", "title": "Open a delivered-not-received investigation", "text": "1. Ask the customer to check with neighbours and the building.\n2. If it is still missing after 2 working days, open the investigation.\n3. Tell the customer the next update date with the **investigation message**.\nWhy: A delivered scan can be a mistake, and the carrier must prove delivery.\nDestination: Carrier team", "cat": null, "override": null, "situations": ["tracking says delivered but I have nothing", "parcel marked as delivered not received", "delivered to the wrong address"]}, {"id": 7, "type": "answer", "title": "Replace or refund once the carrier confirms the loss", "text": "1. Check that the carrier has confirmed the parcel is lost.\n2. Offer a replacement or a refund. The customer chooses.\n3. Write the outcome in the case.\nWhy: A refund or replacement is only allowed once the loss is confirmed.\nIf it stays stuck: Ask your lead to chase the carrier.\nDestination: Customer", "cat": null, "override": null, "situations": ["parcel is lost", "the carrier lost my order", "never arrived and carrier confirmed loss"]}, {"id": 8, "type": "answer", "title": "Arrange a free return and send the right item", "text": "1. Check the item received against the order.\n2. Send a free return label.\n3. Ship the correct item when the return is scanned.\nWhy: The mistake is ours, so the customer should not pay for the fix.\nDestination: Customer", "cat": null, "override": null, "situations": ["wrong item received", "I received something I did not order", "customer got the wrong size"]}, {"id": 9, "type": "answer", "title": "Ask for photos, then replace the item", "text": "1. Ask for one photo of the box and one photo of the item.\n2. Replace the item. No return is needed.\n3. Write the photo names in the case.\nWhy: Damage on the box shows it happened in transit.\nDestination: Customer", "cat": null, "override": null, "situations": ["the item arrived broken", "damaged box and damaged item", "parcel crushed in transit"]}, {"id": 10, "type": "answer", "title": "Ask your lead before you promise anything", "text": "1. Ask the customer for one photo of the item.\n2. Do not promise a replacement or a refund yet.\n3. Ask your lead which rule applies.\nWhy: No article covers damage that is not visible on the box.\nTo confirm: Which rule applies to damage that is not visible on the box.\nDestination: Lead", "cat": null, "override": null, "situations": ["item is damaged but the box is fine", "damaged inside the packaging", "hidden damage"]}, {"id": 11, "type": "before", "title": "Before you start", "text": "1. Open the order page and check the customer name.\n2. Open the carrier tracking from the Shipping tab.", "cat": null, "override": null}, {"id": 12, "type": "theme", "title": "Item problems", "text": "The parcel arrived, but the item is damaged or is the wrong one.", "cat": null, "override": null, "pre": []}, {"id": 13, "type": "answer", "title": "Open a carrier inquiry", "text": "1. Open a carrier inquiry from the Shipping tab.\n2. Tell the customer the inquiry is open with the **inquiry message**.\nWhy: No movement for 3 working days means the carrier must look for it.\nIf it stays stuck: Treat it as lost after 2 working days without news.\nDestination: Carrier team", "cat": null, "override": null, "situations": ["no tracking update for days", "parcel stuck at the same scan", "carrier has not moved my parcel"]}, {"id": 14, "type": "question", "title": "Is the damage visible on the outside of the box?", "text": "Where to look: The photos the customer sent", "cat": null, "override": null}], "links": [{"from": 1, "to": 2, "label": "Start", "order": 1, "hint": "Delivery", "sets": null}, {"from": 12, "to": 4, "label": "Start", "order": 1, "hint": "Item", "sets": null}, {"from": 2, "to": 3, "label": "It is late", "order": 1, "hint": "Tracking", "sets": null}, {"from": 2, "to": 6, "label": "It says delivered but the customer has nothing", "order": 2, "hint": "Delivered", "sets": null}, {"from": 2, "to": 7, "label": "The carrier says the parcel is lost", "order": 3, "hint": "Lost", "sets": null}, {"from": 3, "to": 5, "label": "Still moving", "order": 1, "hint": "In transit", "sets": null}, {"from": 3, "to": 13, "label": "No movement for 3 working days or more", "order": 2, "hint": "Stuck", "sets": null}, {"from": 4, "to": 14, "label": "The item is damaged", "order": 1, "hint": "Damage", "sets": null}, {"from": 4, "to": 8, "label": "It is not the item that was ordered", "order": 2, "hint": "Wrong item", "sets": null}, {"from": 14, "to": 9, "label": "Yes, the box is damaged", "order": 1, "hint": "Box", "sets": null}, {"from": 14, "to": 10, "label": "No, only the item", "order": 2, "hint": "Item", "sets": null}], "notes": [{"id": 1, "title": "Carrier tracking", "type": "how", "text": "Where: Order page, Shipping tab, Track parcel\nTip: Read the last scan, not the estimate", "check": false, "media": ""}, {"id": 2, "title": "Carrier inquiry form", "type": "how", "text": "Where: Order page, Shipping tab, Open inquiry\nTip: Add the tracking number and the date of the last scan", "check": false, "media": ""}, {"id": 3, "title": "Return label", "type": "how", "text": "Where: Order page, Actions, Free return label\nTip: Send it by email, not only in the chat", "check": false, "media": ""}, {"id": 4, "title": "What to say: a new estimate", "type": "say", "text": "I am sorry your order is late. The carrier now estimates delivery by the date shown in the tracking, and I will keep an eye on it for you.", "check": false, "media": "", "moment": "update", "src": ["D-101", "Delivery delays", 3], "chat": ["I am sorry your order is late. The carrier now estimates delivery by the date shown in the tracking, and I will keep an eye on it for you."]}, {"id": 5, "title": "What to say: the inquiry is open", "type": "say", "text": "Thank you for waiting. I have opened an inquiry with the carrier because your parcel has not moved. I will update you as soon as they reply.", "check": false, "media": "", "moment": "hold", "src": ["D-102", "Stuck parcels", 2], "chat": ["Thank you for waiting. I have opened an inquiry with the carrier because your parcel has not moved. I will update you as soon as they reply."]}, {"id": 6, "title": "What to say: the investigation", "type": "say", "text": "Thank you for checking with your neighbours. I have opened an investigation with the carrier and I will write to you again with an update.", "check": false, "media": "", "moment": "update", "src": ["D-104", "Delivered, not received", 2], "chat": ["Thank you for checking with your neighbours. I have opened an investigation with the carrier and I will write to you again with an update."]}, {"id": 7, "title": "What to say: the return label", "type": "say", "text": "I am sorry you received the wrong item. I have sent you a free return label, and I will ship the right item as soon as the return is scanned.", "check": false, "media": "", "moment": "problem", "src": ["D-120", "Wrong item", 1], "chat": ["I am sorry you received the wrong item. I have sent you a free return label, and I will ship the right item as soon as the return is scanned."]}, {"id": 8, "title": "What to say: damage in transit", "type": "say", "text": "I am sorry the item arrived damaged. Could you send me one photo of the box and one of the item? I will arrange a replacement straight away.", "check": false, "media": "", "moment": "ask", "src": ["D-130", "Damaged in transit", 2], "chat": ["I am sorry the item arrived damaged. Could you send me one photo of the box and one of the item? I will arrange a replacement straight away."]}, {"id": 9, "title": "What to say: checking with the team", "type": "say", "text": "Thank you for the details. I am checking the next step with my team, and I will come back to you shortly.", "check": false, "media": "", "moment": "hold", "chat": ["Thank you for the details. I am checking the next step with my team, and I will come back to you shortly."]}, {"id": 10, "title": "Closing line for any chat", "type": "say", "text": "Thank you for chatting with me. Is there anything else I can help you with today?", "check": false, "media": "", "moment": "close", "scope": "global", "chat": ["Thank you for chatting with me. Is there anything else I can help you with today?"]}], "templates": [], "card_notes": [{"card": 5, "note": 1, "order": 1, "step": 1}, {"card": 5, "note": 4, "order": 1, "step": 2}, {"card": 13, "note": 2, "order": 1, "step": 1}, {"card": 13, "note": 5, "order": 1, "step": 2}, {"card": 6, "note": 2, "order": 1, "step": 2}, {"card": 6, "note": 6, "order": 1, "step": 3}, {"card": 8, "note": 3, "order": 1, "step": 2}, {"card": 8, "note": 7, "order": 1, "step": 3}, {"card": 9, "note": 8, "order": 1, "step": 1}, {"card": 10, "note": 9, "order": 1, "step": 3}, {"card": 7, "note": 1, "order": 1, "step": 1}], "slots": [], "glossary": [{"term": "lupa", "meaning": "a lookup: a small panel with the detail, so the step stays short"}, {"term": "carrier inquiry", "meaning": "a request to the delivery company to find a parcel"}, {"term": "last scan", "meaning": "the most recent time the carrier scanned the parcel"}], "lookups": {}, "meta": {"built": "demo", "sheet": "Demo data (Maison Demo, invented)", "release": "Demo", "build": "demo", "vars": {"late_limit": "3 working days", "lost_wait": "2 working days"}}, "groups": [{"id": 1, "title": "Orders", "text": "Fictional shop. Invented articles and rules.", "rule": "", "themes": [1, 12]}]};
+/* words that belong to one company can be set in the data: D.meta.labels */
+const LABEL = Object.assign({ description: 'Description', testPlaceholder: 'Case, e.g. a theme, a carrier' }, (D.meta && D.meta.labels) || {});
+const cardById = Object.fromEntries(D.cards.map(c => [c.id, c]));
+const noteById = Object.fromEntries(D.notes.map(n => [n.id, n]));
+const tplById = Object.fromEntries(D.templates.map(t => [t.id, t]));
+const view = document.getElementById('view');
+let hist = [];   // {id, crumb, sets}
+const norm = s => s.replace(/[–—]/g,'-').replace(/\s+/g,' ').toUpperCase().trim();
+const $ = s => document.querySelector(s);
+
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==='class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v!==false && v!=null) e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid!=null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return e;
+}
+
+/* ---------- glossary (first mention per screen), placeholders, links ---------- */
+const GL = Object.fromEntries(D.glossary.map(g => [g.term, g.meaning]));
+const glRx = D.glossary.length ? new RegExp('\\b(' + D.glossary.map(g => g.term).sort((a,b) => b.length-a.length).join('|') + ')(s?)\\b', 'g') : /(?!)/g;
+let seen = new Set();
+function glossed(text){
+  const frag = document.createDocumentFragment();
+  for (const seg of text.split(/("[^"]*")/)){
+    if (seg.startsWith('"')) { frag.append(seg); continue; }
+    let last = 0, m; glRx.lastIndex = 0;
+    while ((m = glRx.exec(seg))){
+      if (m.index > last) frag.append(seg.slice(last, m.index));
+      if (seen.has(m[1])) frag.append(m[0]);
+      else { seen.add(m[1]); const s = el('span', {class:'gl', tabindex:'0'}, m[0]); s.dataset.def = GL[m[1]]; frag.append(s); }
+      last = m.index + m[0].length;
+    }
+    if (last < seg.length) frag.append(seg.slice(last));
+  }
+  return frag;
+}
+function linked(text){
+  const frag = document.createDocumentFragment();
+  for (const part of text.split(/(https?:\/\/[^\s)]+)/)){
+    if (/^https?:\/\//.test(part)) frag.append(el('a', {href:part, target:'_blank', rel:'noopener'}, part.replace(/^https?:\/\//,'')));
+    else if (part) frag.append(glossed(part));
+  }
+  return frag;
+}
+const inline = text => {
+  const frag = document.createDocumentFragment();
+  for (const part of text.split(/(\[[^\]]+\])/)){
+    if (/^\[[^\]]+\]$/.test(part)) frag.append(el('span', {class:'ph'}, part)); else if (part) frag.append(linked(part));
+  }
+  return frag;
+};
+const G = text => {
+  const frag = document.createDocumentFragment();
+  for (const part of text.split(/(\*\*[^*]+\*\*)/)){
+    if (/^\*\*[^*]+\*\*$/.test(part)) frag.append(el('strong', {}, inline(part.slice(2, -2)))); else if (part) frag.append(inline(part));
+  }
+  return frag;
+};
+const tip = $('#tip');
+function showTip(t){
+  tip.textContent = t.dataset.def; tip.classList.add('on');
+  const r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8) + 'px';
+  let y = r.top - h - 8; if (y < 8) y = r.bottom + 8; tip.style.top = y + 'px';
+}
+document.addEventListener('mouseover', e => { const t = e.target.closest('.gl'); if (t) showTip(t); });
+document.addEventListener('mouseout', e => { if (e.target.closest('.gl')) tip.classList.remove('on'); });
+document.addEventListener('focusin', e => { const t = e.target.closest('.gl'); if (t) showTip(t); });
+document.addEventListener('focusout', () => tip.classList.remove('on'));
+document.addEventListener('click', e => { const t = e.target.closest('.gl'); if (t) showTip(t); else tip.classList.remove('on'); });
+window.addEventListener('scroll', () => tip.classList.remove('on'), {passive:true});
+
+/* ---------- small pieces ---------- */
+async function copyText(text, btn){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){ try { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch(_){} }
+  const old = btn.dataset.old || btn.textContent; btn.dataset.old = old;
+  btn.textContent = ok ? 'Copied ✓' : 'Select & copy'; btn.classList.toggle('done', ok);
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+}
+function parseAnswer(text){
+  const out = {steps:[], why:'', stuck:'', dest:''};
+  for (const line of text.split('\n')){
+    let m;
+    if ((m = line.match(/^\d+\.\s*(.*)$/))) out.steps.push(m[1]);
+    else if (line.startsWith('Why:')) out.why = line.slice(4).trim();
+    else if (line.startsWith('If it stays stuck:')) out.stuck = line.slice(18).trim();
+    else if (line.startsWith('Destination:')) out.dest = line.slice(12).trim();
+  }
+  return out;
+}
+function lookupBox(name, label){
+  const rows = (D.lookups && D.lookups[name]) || [];
+  const id = 'dl_' + name;
+  const dl = el('datalist', {id}, rows.map(r => el('option', {value:r.k})));
+  const inp = el('input', {type:'text', list:id, placeholder:'Type the country', 'aria-label':label});
+  const res = el('span', {class:'res'}); const cp = el('button', {class:'btn', type:'button', hidden:true}, 'Copy');
+  inp.addEventListener('input', () => {
+    const f = rows.find(r => r.k.toLowerCase() === inp.value.trim().toLowerCase());
+    res.textContent = f ? f.v : ''; cp.hidden = !f; cp.onclick = () => copyText(f.v, cp);
+  });
+  return el('div', {class:'lookup'}, el('label', {}, label), inp, dl, res, cp);
+}
+
+function miniCard(n, sp){
+  const rows = new Map(), steps = []; let m;
+  for (const raw of n.text.split('\n')){ const line = raw.trim(); if (!line) continue;
+    if ((m = line.match(/^\d+\.\s+(.*)$/))) steps.push(m[1]);
+    else if ((m = line.match(/^([^:\d][^:]{0,58}):\s+(.+)$/))) rows.set(m[1], m[2]); }
+  const tbc = rows.get('To confirm'); rows.delete('To confirm');
+  const used = new Set(), get = k => { used.add(k); return rows.get(k); };
+  const box = el('div', {class:'mc'}), body = el('div', {class:'mc-b'});
+  const tick = li => li.addEventListener('click', e => { if (e.target.closest('a,button')) return; li.classList.toggle('done'); });
+  if (sp.facts){ const f = sp.facts.filter(k => rows.has(k)).map(k => { used.add(k); return el('span', {class:'mc-f'}, el('em', {}, k), ' ', G(rows.get(k))); }); if (f.length) box.append(el('div', {class:'mc-facts'}, ...f)); }
+  let stopBox = null;
+  if (sp.stop && rows.has(sp.stop.row)){
+    stopBox = el('div', {class:'mc-not', hidden:true}, el('b', {}, 'Price Match does not apply. '), G(get(sp.stop.row)));
+    const seg = el('div', {class:'mc-q'}, el('span', {}, sp.stop.label));
+    const no = el('button', {type:'button', 'aria-pressed':'true'}, 'No'), yes = el('button', {type:'button', 'aria-pressed':'false'}, 'Yes');
+    const set = v => { no.setAttribute('aria-pressed', String(!v)); yes.setAttribute('aria-pressed', String(v)); stopBox.hidden = !v; body.hidden = v; };
+    no.addEventListener('click', () => set(false)); yes.addEventListener('click', () => set(true));
+    seg.append(no, yes); box.append(seg, stopBox);
+  }
+  const todo = el('ol', {class:'mc-todo'});
+  if (sp.steps) for (const s of steps){ const li = el('li', {}, el('span', {class:'bx'}), el('span', {}, G(s))); tick(li); todo.append(li); }
+  for (const a of (sp.acts || [])){ if (!rows.has(a.k)) continue; const v = get(a.k);
+    const li = el('li', {}, el('span', {class:'bx'}), el('span', {class:'tx'}, el('b', {}, a.k + ': '), G(v)));
+    if (a.copy){ const mm = v.match(new RegExp(a.copy)); if (mm){ const cp = el('button', {class:'btn mc-cp', type:'button'}, a.cl); cp.addEventListener('click', () => copyText(mm[1], cp)); li.append(cp); } }
+    tick(li); todo.append(li); }
+  if (todo.children.length) body.append(todo);
+  const ifs = (sp.ifs || []).filter(x => rows.has(x.k));
+  if (ifs.length){
+    const chips = el('div', {class:'mc-q mc-ifs'}, el('span', {}, 'Only if:')), out = el('div', {class:'mc-ifout'});
+    const active = new Set(), draw = () => { out.replaceChildren(...ifs.filter(x => active.has(x.k)).map(x => el('div', {class:'mc-if'}, G(rows.get(x.k))))); };
+    for (const x of ifs){ used.add(x.k); const b = el('button', {type:'button', 'aria-pressed':'false'}, x.t); b.addEventListener('click', () => { if (active.has(x.k)) active.delete(x.k); else active.add(x.k); b.setAttribute('aria-pressed', String(active.has(x.k))); draw(); }); chips.append(b); }
+    body.append(chips, out);
+  }
+  if (sp.pick){
+    const always = sp.always || [];
+    const opts = sp.pick.filter(x => rows.has(x.k));
+    const q = el('div', {class:'mc-q'}, el('span', {}, sp.q || 'Which case?'));
+    const ans = el('div', {class:'mc-ans', hidden:true});
+    for (const x of opts){ const b = el('button', {type:'button', 'aria-pressed':'false'}, x.t); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; q.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', String(on)); ans.hidden = !on; ans.replaceChildren(G(rows.get(x.k))); }); q.append(b); }
+    body.append(q, ans);
+    for (const k of always) if (rows.has(k)){ used.add(k); body.append(el('p', {class:'mc-info'}, el('b', {}, k + ': '), G(rows.get(k)))); }
+  }
+  const more = (sp.more || []).filter(k => rows.has(k));
+  const rest = [...rows.keys()].filter(k => !used.has(k) && !more.includes(k)).concat(more);
+  if (rest.length){ const dl = el('dl', {class:'rows'}); for (const k of rest) dl.append(el('dt', {}, k), el('dd', {}, G(rows.get(k)))); body.append(el('details', {class:'mc-more'}, el('summary', {}, 'Details'), dl)); }
+  box.append(body); if (tbc) box.append(el('span', {class:'tbc'}, el('mark', {class:'fill'}, 'Still to confirm: ' + tbc))); return box;
+}
+function noteBlocks(n){
+  const sp = n.mini || ((n.text.match(/^\d+\.\s/gm) || []).length >= 2 && !/^@lookup/m.test(n.text) ? {steps:true} : null);
+  if (sp && !n.media) return [miniCard(n, sp)];
+  const wrap = el('div', {class:'nb'});
+  let list = null, rows = null, m;
+  for (const raw of n.text.split('\n')){
+    const line = raw.trim(); if (!line) continue;
+    if ((m = line.match(/^To confirm:\s*(.*)$/))){ wrap.append(el('span', {class:'tbc'}, el('mark', {class:'fill'}, 'Still to confirm: ' + m[1]))); list = rows = null; continue; }
+    if ((m = line.match(/^@lookup\s+(\w+)\s*\|\s*(.+)$/))){ wrap.append(lookupBox(m[1], m[2])); list = rows = null; continue; }
+    if ((m = line.match(/^\d+\.\s+(.*)$/))){ if (!list){ list = el('ol', {class:'ns'}); wrap.append(list); rows = null; } list.append(el('li', {}, G(m[1]))); continue; }
+    if ((m = line.match(/^([^:\d][^:]{0,58}):\s+(.+)$/))){ if (!rows){ rows = el('dl', {class:'rows'}); wrap.append(rows); list = null; } rows.append(el('dt', {}, m[1]), el('dd', {}, G(m[2]))); continue; }
+    wrap.append(el('p', {}, G(line))); list = rows = null;
+  }
+  if (n.media){
+    const media = el('div', {class:'media'});
+    for (const u of n.media.split(/\s*[,;]\s*/).filter(Boolean)){
+      if (/\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(u)) media.append(el('img', {src:u, alt:n.title, loading:'lazy'}));
+      else if (/\.(mp4|webm|mov)(\?.*)?$/i.test(u)) media.append(el('video', {src:u, controls:true}));
+      else media.append(el('p', {}, el('a', {href:u, target:'_blank', rel:'noopener'}, u)));
+    }
+    wrap.append(media);
+  }
+  return [wrap];
+}
+function sayBlock(n){
+  const spoken = /^What to say/.test(n.title);
+  const cp = el('button', {class:'btn', type:'button'}, 'Copy note');
+  cp.addEventListener('click', () => copyText(n.text, cp));
+  const t = el('div', {class:'t'});
+  if (/^What to say/.test(n.title)) t.append(el('div', {class:'sl'}, 'What to say'));
+  for (const part of n.text.split(/(\[[^\]]+\])/)) if (/^\[[^\]]+\]$/.test(part)) t.append(el('span', {class:'ph'}, part)); else t.append(part);
+  if (spoken && channel === 'chat' && n.chat && n.chat.length){
+    const sets = [n.chat].concat(n.variants || []); let k = 0;
+    const box = el('div', {class:'chatb'}), body = el('div', {class:'cms'});
+    const alt = sets.length > 1 ? el('button', {class:'alt', type:'button', title:'Show another way to say it'}, '') : null;
+    const draw = () => {
+      body.replaceChildren(...sets[k].map(m => {
+        const row = el('div', {class:'cm'}), cb = el('button', {class:'cpy', type:'button', title:'Copy this message'}, 'Copy');
+        const bub = el('span', {class:'bub'});
+        for (const part of m.split(/(\[[^\]]+\])/)) if (/^\[[^\]]+\]$/.test(part)) bub.append(el('span', {class:'ph'}, part)); else bub.append(part);
+        cb.addEventListener('click', e => { e.stopPropagation(); copyText(m, cb); row.classList.add('sent'); });
+        row.append(bub, cb); return row;
+      }));
+      if (alt) alt.textContent = 'Another way (' + (k + 1) + '/' + sets.length + ')';
+    };
+    if (alt) alt.addEventListener('click', () => { k = (k + 1) % sets.length; draw(); });
+    draw();
+    box.append(el('div', {class:'chh'}, el('span', {class:'lb'}, 'Chat \u00b7 one message at a time'), alt), body);
+    return box;
+  }
+  if (spoken){ const c2 = el('button', {class:'cpy', type:'button', title:'Copy what to say'}, 'Copy'); c2.addEventListener('click', e => { e.stopPropagation(); copyText(n.text, c2); }); return el('div', {class:'sayc open'}, el('span', {class:'lb'}, 'Say aloud'), t, c2); }
+  return el('div', {class:'say'}, t, cp);
+}
+function howPanel(notes){
+  const box = el('div', {class:'how', hidden:true});
+  const groups = new Map(), order = [];
+  for (const n of notes){
+    const [g, v] = n.title.includes(' · ') ? n.title.split(' · ') : [null, null];
+    if (g){ if (!groups.has(g)){ groups.set(g, []); order.push({g}); } groups.get(g).push({v, n}); }
+    else order.push({n});
+  }
+  for (const o of order){
+    const blk = el('div', {class:'blk'});
+    if (o.g){
+      const items = groups.get(o.g), out = el('div', {});
+      const seg = el('div', {class:'seg', role:'group', 'aria-label':o.g});
+      items.forEach(({v, n}) => {
+        const b = el('button', {type:'button', 'aria-pressed':'false'}, v);
+        b.addEventListener('click', () => { seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x===b))); out.replaceChildren(...noteBlocks(n)); });
+        seg.append(b);
+      });
+      out.append(el('p', {class:'meta'}, 'Which one?'));
+      blk.append(el('h4', {}, o.g), seg, out);
+    } else blk.append(el('h4', {}, o.n.title.replace(/^Check:\s*/, '')), ...noteBlocks(o.n));
+    box.append(blk);
+  }
+  return box;
+}
+let openLupa = null;
+function lupas(notes){
+  const entries = [], groups = new Map();
+  for (const n of notes){
+    if (n.title.includes(' \u00b7 ')){
+      const g = n.title.split(' \u00b7 ')[0];
+      if (!groups.has(g)){ const e = {label:g, notes:[]}; groups.set(g, e); entries.push(e); }
+      groups.get(g).notes.push(n);
+    } else entries.push({label:n.title.replace(/^Check:\s*/, ''), notes:[n], chk:/^Check:/.test(n.title) || !!n.check});
+  }
+  const chips = [], panels = [];
+  for (const e of entries){
+    const box = howPanel(e.notes); box.classList.add('how1');
+    const ic = el('span', {class:'ic', 'aria-hidden':'true'});
+    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+    const b = el('button', {class:'lupa' + (e.chk ? ' chk' : ''), type:'button', 'aria-expanded':'false', title:e.label}, ic, el('span', {class:'lt'}, e.label));
+    b.addEventListener('click', () => { const open = box.hidden; if (open && openLupa && openLupa.b !== b && openLupa.b.isConnected){ openLupa.box.hidden = true; openLupa.b.setAttribute('aria-expanded', 'false'); } box.hidden = !open; b.setAttribute('aria-expanded', String(open)); openLupa = open ? {b, box} : null; });
+    chips.push(b); panels.push(box);
+  }
+  return {chips, panels};
+}
+function toggleLink(label, box){
+  const b = el('button', {class:'lnk', type:'button', 'aria-expanded':'false'}, label + ' ▾');
+  b.addEventListener('click', () => { const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = label + (open ? ' ▴' : ' ▾'); });
+  return b;
+}
+function mailControl(card, stepText, idx){
+  const slots = D.slots.filter(s => s.card === card.id), t = norm(stepText.replace(/\*\*/g, '')), groups = new Map();
+  for (const s of slots){
+    if (!s.note) continue;
+    if (s.step){ if (s.step !== idx) continue; }
+    else if (!(t.includes(norm(tplById[s.note].title)) || /MATCHING TEMPLATE/.test(t))) continue;
+    if (!groups.has(s.note)) groups.set(s.note, []);
+    groups.get(s.note).push(s.situation);
+  }
+  const items = [...groups.entries()].map(([note, sits]) => ({note, label: sits.join(' · ')}));
+  if (!items.length) return null;
+  const isDesc = (slots.find(s => s.note === items[0].note) || {}).kind === 'ccc_description';
+  const missing = /REJECT/.test(t) ? slots.filter(s => !s.note) : [];
+  const pre = el('div', {class:'pre', hidden:true});
+  let cur = items[0];
+  const fill = () => { pre.replaceChildren(); for (const part of tplById[cur.note].text.split(/(\[[^\]]+\]|\{\{[^}]+\}\})/)) if (/^(\[[^\]]+\]|\{\{[^}]+\}\})$/.test(part)) pre.append(el('mark', {}, part)); else pre.append(part); };
+  fill();
+  const sel = items.length > 1 ? el('select', {'aria-label':isDesc ? 'Which description' : 'Which email'}, items.map((it, i) => el('option', {value:i}, it.label))) : el('span', {}, items[0].label);
+  if (items.length > 1) sel.addEventListener('change', () => { cur = items[+sel.value]; fill(); });
+  const cp = el('button', {class:'btn', type:'button'}, isDesc ? 'Copy description' : 'Copy email');
+  cp.addEventListener('click', () => copyText(tplById[cur.note].text, cp));
+  const pv = el('button', {class:'lnk', type:'button'}, 'Preview ▾');
+  pv.addEventListener('click', () => { pre.hidden = !pre.hidden; pv.textContent = pre.hidden ? 'Preview ▾' : 'Hide ▴'; });
+  const row = el('div', {class:'mailrow'}, el('span', {class:'lab'}, isDesc ? '📋 ' + LABEL.description : '✉ Email'), sel, cp, pv);
+  const extra = missing.map(m => el('span', {class:'todo'}, m.situation + ': no email yet'));
+  return [row, ...extra, pre];
+}
+function stepsList(card, a){
+  const notesFor = n => D.card_notes.filter(x => x.card === card.id && x.step === n).sort((p,q) => p.order-q.order).map(x => noteById[x.note]).filter(Boolean);
+  return el('ol', {class:'steps'}, a.steps.map((s, i) => {
+    const st = el('div', {class:'st'}, G(s.replace(/\s*\(see How\)/g, ''))), li = el('li', {}, st);
+    const attached = notesFor(i+1), says = attached.filter(n => n.type === 'say'), hows = attached.filter(n => n.type !== 'say');
+    const mail = mailControl(card, s, i+1);
+    const row = el('div', {class:'row'});
+    const lp = hows.length ? lupas(hows) : null;
+    if (lp) st.append(...lp.chips);
+    if (mail){ row.append(mail[0], ...mail.slice(1, -1)); }
+    if (row.children.length) li.append(row);
+    if (mail) li.append(mail[mail.length-1]);
+    if (lp) li.append(...lp.panels);
+    for (const n of says) li.append(sayBlock(n));
+    return li;
+  }));
+}
+const FEEDBACK_URL = '', FEEDBACK_TOKEN = '';
+function feedbackBox(){
+  const card = current(), th = hist.length ? cardById[hist[0].id] : null;
+  const sel = el('select', {id:'fbtype', 'aria-label':'What kind of problem'}, ...['The content is wrong','Something is missing','It is confusing','It is slow to use','Other'].map(t => el('option', {value:t}, t)));
+  const sev = el('select', {id:'fbsev', 'aria-label':'How urgent'}, el('option', {value:'média'}, 'Normal'), el('option', {value:'alta'}, 'Urgent: it affects the customer'), el('option', {value:'baixa'}, 'Small thing'));
+  const ta = el('textarea', {id:'fbtext', placeholder:'What happened? What did you expect?', 'aria-label':'What happened'});
+  const ver = D.meta.release + ' · ' + D.meta.built + (D.meta.build ? ' · ' + D.meta.build : '');
+  const cp = el('button', {class:'btn', type:'button'}, 'Copy report');
+  cp.onclick = () => copyText(['APOLO · ' + ver, 'Theme: ' + (th ? th.title : '-'), 'Card: ' + (card ? card.id + ' · ' + card.title : '-'), 'Type: ' + sel.value, 'What happened: ' + ta.value.trim()].join('\n'), cp);
+  const msg = el('span', {class:'fn', style:'margin:0', role:'status'}, FEEDBACK_URL ? '' : 'Then paste it where the team collects feedback.');
+  let send = null;
+  if (FEEDBACK_URL){
+    send = el('button', {class:'btn', type:'button'}, 'Send');
+    send.onclick = async () => {
+      if (!ta.value.trim()){ msg.textContent = 'Please write what happened.'; return; }
+      send.disabled = true; msg.textContent = 'Sending…';
+      const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      const body = JSON.stringify({token:FEEDBACK_TOKEN, rid, version:ver, theme:th ? th.title : '', card:card ? card.id + ' · ' + card.title : '', type:sel.value, severity:sev.value, text:ta.value.trim()});
+      const opts = {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body};
+      let ok = false, sure = true;
+      try { const r = await fetch(FEEDBACK_URL, opts); const j = await r.json(); ok = !!j.ok; }
+      catch (e) { try { await fetch(FEEDBACK_URL, {...opts, mode:'no-cors'}); ok = true; sure = false; } catch (e2) { ok = false; } }
+      send.disabled = false;
+      if (ok){ ta.value = ''; msg.textContent = sure ? 'Sent. Thank you!' : 'Sent. Thank you! (We could not confirm it. If it is important, use Copy report too.)'; }
+      else msg.textContent = 'Could not send. Use Copy report and paste it where the team collects feedback.';
+    };
+  }
+  return el('div', {class:'fb'}, el('h4', {}, 'Report a problem'), el('p', {class:'fn'}, 'No customer data, please. The report includes the version, theme and card.'), sel, sev, ta,
+    el('div', {class:'row2'}, send, cp, msg));
+}
+let flowOn = {}, flowSt = {};
+const isFlow = c => flowOn[c.id] !== undefined ? flowOn[c.id] : true;
+function flowSteps(card, a){
+  const st = flowSt[card.id] || (flowSt[card.id] = {done:new Set(), close:new Set(), exit:null});
+  const wrap = el('div', {class:'fl'});
+  const notesFor = n => D.card_notes.filter(x => x.card === card.id && x.step === n).sort((p,q) => p.order-q.order).map(x => noteById[x.note]).filter(Boolean);
+  const N = a.steps.length, out0 = optionsFor(card);
+  const draw = (scroll) => {
+    const cur = st.exit ? -1 : a.steps.findIndex((_, i) => !st.done.has(i));
+    const kids = [N < 2 ? null : el('div', {class:'fl-p'}, el('b', {}, st.exit ? 'Resolved' : cur < 0 ? 'All steps done' : 'Step ' + (cur+1) + ' of ' + N), el('span', {class:'bar'}, el('i', {style:'width:' + (st.exit ? 100 : Math.round(100*st.done.size/N)) + '%'})))];
+    a.steps.forEach((s, i) => {
+      const state = st.done.has(i) ? 'done' : st.exit ? 'skip' : i === cur ? 'cur' : 'up';
+      const txt = s.replace(/\s*\(see How\)/g, '');
+      const box = el('div', {class:'bt ' + state}, el('div', {class:'bth'}, el('span', {class:'n'}, state === 'done' ? '\u2713' : state === 'skip' ? '\u2013' : String(i+1)), el('div', {class:'tx'}, G(txt)), state === 'done' ? el('button', {class:'re', type:'button', onclick:() => { for (let k = i; k < N; k++) st.done.delete(k); st.exit = null; st.close.clear(); draw(true); }}, 'Reopen') : state === 'skip' ? el('span', {class:'na'}, 'Not needed') : null));
+      if (state === 'cur'){
+        const attached = notesFor(i+1), says = attached.filter(n => n.type === 'say'), hows = attached.filter(n => n.type !== 'say');
+        const mail = mailControl(card, s, i+1);
+        const isExc = n => /^(If |Private Client)/.test(n.title);
+        const main = hows.filter(n => !isExc(n)), exc = hows.filter(isExc);
+        const rowsOf = ns => { const gs = new Map(); for (const n of ns){ const k = n.title.includes(' \u00b7 ') ? n.title.split(' \u00b7 ')[0] : n.id; if (!gs.has(k)) gs.set(k, []); gs.get(k).push(n); } return el('div', {class:'dol'}, ...[...gs.values()].map(g => { const l = lupas(g); return el('div', {class:'dor'}, ...l.chips, ...l.panels); })); };
+        if (mail || hows.length){
+          const row = el('div', {class:'row'}); if (mail) row.append(mail[0], ...mail.slice(1, -1));
+          box.append(el('div', {class:'lane'}, el('div', {class:'lh'}, 'Do'), mail ? row : null, mail ? mail[mail.length-1] : null,
+            main.length ? el('div', {class:'lh', style:'margin-top:12px'}, 'Look up, in this order') : null, main.length ? rowsOf(main) : null,
+            exc.length ? el('details', {class:'exc'}, el('summary', {}, 'If something is off (' + exc.length + ')'), rowsOf(exc)) : null));
+        }
+        if (says.length) box.append(el('div', {class:'lane'}, el('div', {class:'lh'}, 'Say'), ...says.map(n => sayBlock(n))));
+        const ex = (attached.find(n => n.mini && n.mini.exit) || {mini:{}}).mini.exit;
+        box.append(el('div', {class:'go2'},
+          el('button', {class:'next', type:'button', onclick:() => { st.done.add(i); draw(true); }}, ex ? ex.continue : i === N-1 ? 'Done' : 'Done, next step'),
+          ex ? el('button', {class:'btn', type:'button', onclick:() => { for (let k = 0; k <= i; k++) st.done.add(k); st.exit = {i, text:ex.text}; draw(true); }}, ex.label) : null));
+      }
+      kids.push(box);
+    });
+    if (st.exit) kids.push(el('div', {class:'tdone'}, el('b', {}, 'Query resolved. '), st.exit.text.replace(/^Query resolved\.?\s*/, '')));
+    if (cur < 0){
+      const items = ['The note for the next agent is in the case', 'The case status is set', 'The re-open date is set'];
+      if (!optionsFor(card).length || st.exit) kids.push(el('div', {class:'bc'}, el('h4', {}, 'Before you close'), ...items.map((t, k) => { const cb = el('input', {type:'checkbox'}); cb.checked = st.close.has(k); cb.onchange = () => { cb.checked ? st.close.add(k) : st.close.delete(k); }; return el('label', {}, cb, t); })));
+      const out = optionsFor(card);
+      if (st.exit) kids.push(el('div', {class:'nx', style:'align-items:flex-start'}, el('button', {class:'next', type:'button', onclick:toStart}, 'Another case \u21ba')));
+      else if (out.length === 1) kids.push(el('div', {class:'nx', style:'align-items:flex-start'}, el('button', {class:'next', type:'button', onclick:() => pickLink(out[0])}, out[0].label.replace(/^Next:\s*/, '') + ' \u2192'), out[0].hint ? el('span', {class:'nh', style:'text-align:left'}, out[0].hint) : null));
+    } else {
+      const out = optionsFor(card);
+      if (out.length === 1) kids.push(el('button', {class:'flt', type:'button', onclick:() => pickLink(out[0])}, 'Skip to the next question: ' + out[0].label.replace(/^Next:\s*/, '')));
+    }
+    wrap.replaceChildren(...kids.filter(Boolean));
+    if (scroll){ const t = wrap.querySelector('.bt.cur') || wrap.querySelector('.bc') || wrap.querySelector('.tdone'); if (t) t.scrollIntoView({block:'start'}); }
+  };
+  draw(); return wrap;
+}
+function plainNotes(card){
+  const notes = D.card_notes.filter(x => x.card === card.id && !x.step).sort((a,b) => a.order-b.order).map(x => noteById[x.note]).filter(n => n && !(card.type === 'question' && n.type === 'say'));
+  if (!notes.length) return [];
+  const hows = notes.filter(n => n.type === 'how'), rest = notes.filter(n => n.type !== 'how'), out = [];
+  if (hows.length){ const lp = lupas(hows); out.push(el('div', {}, el('div', {class:'row'}, ...lp.chips), ...lp.panels)); }
+  if (rest.length){
+    const acc = el('div', {class:'bys-notes gk'});
+    for (const n of rest){
+      const d = el('div', {class:'bys-d gkd', hidden:true}, ...noteBlocks(n));
+      const b = el('button', {class:'bys-n', type:'button', 'aria-expanded':'false'}, el('span', {class:'inf', 'aria-hidden':'true'}), el('b', {}, n.title.replace(/^Check:\s*/, '')), el('span', {class:'chev', 'aria-hidden':'true'}, '\u25be'));
+      b.addEventListener('click', () => { const open = d.hidden; acc.querySelectorAll('.bys-d').forEach(x => x.hidden = true); acc.querySelectorAll('.bys-n').forEach(x => x.setAttribute('aria-expanded', 'false')); d.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
+      acc.append(el('div', {class:'prenote'}, b, d));
+    }
+    out.push(el('details', {class:'more'}, el('summary', {}, 'Good to know (' + rest.length + ')'), acc));
+  }
+  return out;
+}
+
+/* ---------- navigation ---------- */
+const flags = () => new Set([...hist.flatMap(h => h.sets ? [h.sets] : []), ...(hist[0] && hist[0].pre ? [...hist[0].pre] : [])]);
+function resolve(id){
+  const f = flags();
+  const o = D.cards.find(c => c.override && c.override.split(',').some(x => f.has(x.split(':')[0]) && +x.split(':')[1] === id));
+  return o ? o.id : id;
+}
+const current = () => hist.length ? cardById[hist[hist.length-1].id] : null;
+const optionsFor = card => { const f = flags(); return D.links.filter(l => l.from === card.id && (!l.only_if || f.has(l.only_if)) && (!l.unless || !f.has(l.unless))).sort((a,b) => a.order-b.order); };
+function pushCard(id, crumb, sets){ hist.push({id, crumb, sets}); render(); window.scrollTo({top:0}); }
+function pickLink(l){
+  const sets = l.sets || null;
+  hist.push({id:-1, crumb:null, sets}); const rid = resolve(l.to); hist.pop();
+  pushCard(rid, /^Next:/.test(l.label) ? null : l.label, sets);
+}
+function pickTheme(t){
+  hist = [{id:t.id, crumb:t.cat ? t.cat[1] : t.title}];
+  const out = optionsFor(t);
+  if (out.length === 1) pickLink({...out[0], label:'Next: start'}); else render();
+}
+function back(){
+  if (!hist.length){ if (grp){ grp = null; render(); window.scrollTo({top:0}); } return; }
+  hist.pop();
+  if (hist.length === 1 && cardById[hist[0].id].type === 'theme') hist = [];
+  render(); window.scrollTo({top:0});
+}
+let grp = null;
+function startList(){ if (grp){ const g = D.groups.find(x => x.id === grp); return g.themes.map(id => ({theme:cardById[id]})); } return D.groups.map(g => ({group:g})).concat(D.cards.filter(c => c.type === 'theme' && !D.groups.some(g => g.themes.includes(c.id))).map(t => ({theme:t}))); }
+function pickStart(x){ if (x.group){ grp = x.group.id; render(); window.scrollTo({top:0}); } else pickTheme(x.theme); }
+function toStart(){ flowSt = {}; hist = []; grp = null; render(); window.scrollTo({top:0}); }
+function optsBlock(list, onpick){
+  return el('div', {class:'opts'}, list.map((o,i) => el('button', {class:'opt', type:'button', onclick:() => onpick(o)},
+    el('span', {class:'key'}, String(i+1)), el('span', {}, el('span', {class:'l'}, o.label), o.hint ? el('span', {class:'s'}, o.hint) : null))));
+}
+
+/* ---------- render ---------- */
+function renderTrail(){
+  const t = $('#trail'); t.replaceChildren(); if (!hist.length && !grp) return;
+  t.append(el('button', {type:'button', onclick:toStart}, 'Start'));
+  if (grp){ const g = D.groups.find(x => x.id === grp); if (hist.length) t.append(' \u203a ', el('button', {type:'button', onclick:() => { hist = []; render(); window.scrollTo({top:0}); }}, g.title)); else t.append(' \u203a ', el('b', {}, g.title)); }
+  for (const c of hist.filter(h => h.crumb)) t.append(' › ', el('b', {}, c.crumb));
+}
+
+/* ---------- jump into a case already in progress ---------- */
+const themeOfCard = (() => { const m = {}, depth = {};
+  for (const t of D.cards.filter(c => c.type === 'theme')){
+    const seen = new Map(); const q = [[t.id, 0]];
+    while (q.length){ const [x, d] = q.shift(); if (seen.has(x)) continue; seen.set(x, d);
+      D.links.filter(l => l.from === x).forEach(l => q.push([l.to, d+1]));
+      D.cards.filter(c => c.override && c.override.split(',').some(p => +p.split(':')[1] === x)).forEach(c => q.push([c.id, d+1])); }
+    // a card belongs to the theme it is closest to, so a link from one theme into another does not take its cards away
+    seen.forEach((d, id) => { if (!(id in m) || d < depth[id]){ m[id] = t.id; depth[id] = d; } });
+  }
+  m.depth = depth; return m; })();
+const plainText = s => (s || '').replace(/\*\*/g, '').toLowerCase();
+function stepsOf(tid){
+  return D.cards.filter(c => (c.type === 'question' || c.type === 'answer') && themeOfCard[c.id] === tid)
+    .sort((a, b) => (themeOfCard.depth[a.id] - themeOfCard.depth[b.id]) || (a.id - b.id));
+}
+function jumpTo(id){
+  const tid = themeOfCard[id], t = cardById[tid], g = D.groups.find(x => x.themes.includes(tid));
+  grp = g ? g.id : null;
+  hist = [{id:tid, crumb:t.cat ? t.cat[1] : t.title}, {id, crumb:'Jumped in', jumped:true}];
+  render(); window.scrollTo({top:0});
+}
+/* ---- Search: local and instant. Cards, lupas, emails and glossary.
+   Synonyms (English and Portuguese), light stemming, prefixes and typo tolerance. No network, no model. */
+const SEARCH = (() => {
+  const t0 = performance.now();
+  const strip = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const fold = s => Array.from(String(s || ''), c => c.normalize('NFD')[0]).join('').toLowerCase();
+  const stem = w => {
+    if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+    if (w.length > 4 && /[^s]s$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 5 && w.endsWith('ing')) w = w.slice(0, -3); else if (w.length > 4 && w.endsWith('ed')) w = w.slice(0, -2);
+    return w;
+  };
+  const toks = s => strip(s).replace(/\*\*/g, ' ').split(/[^a-z0-9]+/).filter(t => t.length > 1).map(stem);
+  const STOP = new Set(('the a an and or of to in on at for with from by as is are was were be been it its this that these those i my me we our you your they their he she him her '
+    + 'very more most than then so but if when while about over into out up down again also just only not no yes does do did has have had can could would should will '
+    + 'de da do das dos a o as os e ou em no na nos nas para por com que um uma uns umas muito mais ja se mas quando sobre ao aos um ha foi esta estao tem tinha pelo pela').split(' ').map(w => stem(strip(w))));
+  const GROUPS = [
+    ['refund', 'reimburs', 'reembolso', 'reembols'], ['package', 'parcel', 'pacote'], ['order', 'encomenda', 'pedido'],
+    ['courier', 'carrier', 'transportadora'], ['police', 'policia'], ['report', 'relatorio'], ['customer', 'client', 'cliente'],
+    ['return', 'devolucao', 'devolver'], ['address', 'morada', 'endereco'], ['phone', 'telefone', 'telemovel', 'mobile'],
+    ['tracking', 'track', 'rastreio', 'rastreamento'], ['delivered', 'deliver', 'entregue', 'entrega'], ['lost', 'perdido', 'perdeu'],
+    ['missing', 'falta', 'faltar'], ['damaged', 'damage', 'danificado', 'partido', 'estragado'], ['wrong', 'errado', 'incorreto'],
+    ['empty', 'vazio'], ['fraud', 'fraude'], ['customs', 'alfandega', 'aduana'], ['class', 'classe'], ['wait', 'espera', 'esperar', 'aguardar'],
+    ['discount', 'desconto'], ['promo', 'promocode', 'codigo', 'cupao', 'voucher'], ['brand', 'marca'],
+    ['photo', 'foto', 'fotografia', 'picture', 'imagem'], ['email', 'mail'], ['signature', 'assinatura'], ['hold', 'suspenso'],
+    ['price', 'preco'], ['complaint', 'reclamacao'], ['quality', 'qualidade'], ['accessory', 'acessorio'], ['replacement', 'substituicao'],
+    ['angry', 'upset', 'frustrated', 'annoyed', 'irritated', 'zangado', 'chateado', 'irritado', 'nervoso', 'furioso'],
+    ['stuck', 'held', 'blocked', 'parado', 'preso', 'retido', 'bloqueado'], ['seized', 'confiscated', 'abandoned', 'apreendido', 'confiscado', 'abandonado'],
+    ['duties', 'duty', 'taxes', 'tax', 'fees', 'charges', 'impostos', 'taxas', 'direitos'], ['passport', 'passaporte', 'id', 'identification'],
+    ['cancel', 'cancellation', 'cancelar', 'cancelamento'], ['shipped', 'sent', 'enviado', 'enviada', 'expedido'], ['pay', 'paid', 'pagar', 'pago', 'pagou'],
+    ['back', 'returned', 'devolvido', 'devolvida', 'regressou'], ['weeks', 'week', 'semanas', 'semana'], ['days', 'day', 'dias', 'dia'],
+    ['information', 'info', 'informacao', 'novidades', 'update', 'atualizacao'], ['reply', 'answer', 'respond', 'responde', 'respondeu', 'resposta'],
+    ['documents', 'document', 'documentos', 'documento', 'papers'], ['abandon', 'abandoned', 'abandonado'], ['carrier', 'courier', 'transportador', 'transportadora', 'ups', 'dhl', 'fedex'],
+    ['refuse', 'refused', 'refuses', 'recusa', 'recusou', 'recusar'], ['cost', 'price', 'custa', 'custo', 'preco', 'quanto'],
+    ['policy', 'politica'], ['status', 'estado'], ['where', 'onde']
+  ].map(g => g.map(w => stem(strip(w))));
+  const SYN = new Map();
+  for (const g of GROUPS) for (const w of g) { if (!SYN.has(w)) SYN.set(w, new Set()); for (const x of g) if (x !== w) SYN.get(w).add(x); }
+
+  // ---- documents
+  const docs = [];
+  const cardsOfNote = {}; for (const x of D.card_notes) (cardsOfNote[x.note] = cardsOfNote[x.note] || []).push(x.card);
+  const cardsOfTpl = {}; for (const s of D.slots) (cardsOfTpl[s.note] = cardsOfTpl[s.note] || []).push(s.card);
+  const depthOf = id => (themeOfCard.depth && themeOfCard.depth[id] != null) ? themeOfCard.depth[id] : 99;
+  const firstCard = ids => (ids || []).filter(id => themeOfCard[id]).sort((a, b) => depthOf(a) - depthOf(b) || a - b)[0];
+  for (const c of D.cards) if ((c.type === 'question' || c.type === 'answer') && themeOfCard[c.id])
+    docs.push({ kind: 'card', label: c.type === 'question' ? 'Question' : 'Step', title: c.title, body: c.text || '', sit: (c.situations || []).join('. '), card: c.id, tw: 4, sw: 3.4, bw: 1.4 });
+  for (const n of D.notes) { const cs = cardsOfNote[n.id] || []; const dest = firstCard(cs); if (!dest) continue;
+    docs.push({ kind: 'lupa', label: n.type === 'say' ? 'Say' : 'Lupa', title: n.title, body: n.text || '', card: dest, extra: new Set(cs.filter(x => themeOfCard[x])).size - 1, tw: 3, bw: 1 }); }
+  // notes of the first card ("Before you start"), shown in every theme: searchable as information, with no card to jump to
+  const beforeId = (D.cards.find(c => c.type === 'before') || {}).id;
+  for (const n of D.notes) { const cs = cardsOfNote[n.id] || []; if (beforeId != null && cs.includes(beforeId) && !cs.some(x => themeOfCard[x]))
+    docs.push({ kind: 'tip', label: 'Before you start', title: n.title, body: n.text || '', card: null, tw: 3, bw: 1 }); }
+  for (const t of D.templates) { const dest = firstCard(cardsOfTpl[t.id]); if (!dest) continue;
+    docs.push({ kind: 'email', label: 'Email', title: t.title, body: t.text || '', card: dest, tw: 3, bw: .7 }); }
+  for (const g of D.glossary) docs.push({ kind: 'glossary', label: 'Term', title: g.term, body: g.meaning || '', card: null, tw: 4, bw: 1 });
+  const inv = new Map(), df = new Map();
+  docs.forEach((d, i) => {
+    d.tt = toks(d.title); d.bt = toks(d.body); d.st = toks(d.sit || '');
+    const seen = new Set();
+    for (const [arr, f] of [[d.tt, 't'], [d.bt, 'b'], [d.st, 's']]) for (const w of arr) {
+      if (!inv.has(w)) inv.set(w, new Map());
+      const m = inv.get(w); const e = m.get(i) || (m.set(i, { t: 0, b: 0, s: 0 }), m.get(i)); e[f]++;
+      seen.add(w);
+    }
+    for (const w of seen) df.set(w, (df.get(w) || 0) + 1);
+    d.fold = fold(d.body + ' ' + (d.sit || ''));
+  });
+  const vocab = [...inv.keys()], N = docs.length;
+  const idf = w => Math.log(1 + (N - (df.get(w) || 0) + .5) / ((df.get(w) || 0) + .5));
+  const lev1 = (a, b) => {
+    if (a === b) return true; const la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+    let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) { if (a.slice(i + 1) === b.slice(i + 1)) return true; return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); }
+    return la > lb ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  };
+  const expand = q => {
+    const out = new Map(), add = (t, w) => { if (!out.has(t) || out.get(t) < w) out.set(t, w); };
+    const cand = [[q, 1]]; for (const s of (SYN.get(q) || [])) cand.push([s, .8]);
+    for (const [c, w] of cand) {
+      if (inv.has(c)) add(c, w);
+      if (c.length >= 3) for (const v of vocab) if (v !== c && v.startsWith(c)) add(v, w * .65);
+      if (c.length >= 5) for (const v of vocab) if (v !== c && lev1(v, c)) add(v, w * .5);
+    }
+    return out;
+  };
+  const buildMs = performance.now() - t0;
+
+  function query(q, opt) {
+    opt = opt || {}; let qt = toks(q); if (!qt.length) return [];
+    const useful = qt.filter(w => !STOP.has(w)); if (useful.length) qt = useful;   // stop words do not have to match
+    const need = qt.length <= 2 ? qt.length : Math.ceil(qt.length * .5);
+    const acc = new Map(), allHits = new Set();
+    qt.forEach((tk, qi) => {
+      const ex = expand(tk);
+      for (const [v, w] of ex) { allHits.add(v);
+        const idfv = idf(v);
+        for (const [di, e] of inv.get(v)) {
+          const d = docs[di]; const fs = (e.t ? d.tw : 0) + (e.s ? (d.sw || 0) : 0) + (e.b ? d.bw * Math.min(1 + Math.log(e.b), 2) : 0);
+          const a = acc.get(di) || (acc.set(di, { per: new Array(qt.length).fill(0), hit: v }), acc.get(di));
+          const s = idfv * w * fs; if (s > a.per[qi]) a.per[qi] = s;
+        }
+      }
+    });
+    const phrase = strip(q).replace(/\s+/g, ' ').trim();
+    const out = [];
+    for (const [di, a] of acc) {
+      const hits = a.per.filter(x => x > 0).length; if (hits < need) continue;
+      const d = docs[di];
+      if (opt.theme && d.kind !== 'glossary' && themeOfCard[d.card] !== opt.theme) continue;
+      if (opt.theme && (d.kind === 'glossary' || d.kind === 'tip')) continue;
+      let s = a.per.reduce((x, y) => x + y, 0) * (.4 + .6 * Math.pow(hits / qt.length, 2));
+      if (phrase.length > 3 && (strip(d.title).includes(phrase) || d.fold.includes(phrase))) s += 3 + (strip(d.title).includes(phrase) ? 3 : 0);
+      if (d.kind === 'glossary' && strip(d.title) === phrase) s += 12;          // an exact term (DS, POD...) comes first
+      if (opt.prefer && d.card != null && themeOfCard[d.card] === opt.prefer) s *= 1.3;   // a little preference for the open theme
+      out.push({ d, s });
+    }
+    out.sort((x, y) => y.s - x.s);
+    const per = {}, res = [];
+    for (const { d, s } of out) {
+      per[d.kind] = (per[d.kind] || 0) + 1; if (per[d.kind] > 6) continue;
+      const card = d.card != null ? cardById[d.card] : null;
+      const sub = (d.kind === 'glossary' || d.kind === 'tip') ? '' : d.kind === 'card' ? (cardById[themeOfCard[d.card]] || {}).title : 'in “' + card.title + '”' + (d.extra > 0 ? ' +' + d.extra : '');
+      res.push({ kind: d.kind, label: d.label, title: d.title, sub, cardId: d.card, body: d.body, score: s });
+      if (res.length >= (opt.limit || 10)) break;
+    }
+    const hitSet = new Set(allHits);
+    return Object.assign(res, { hits: hitSet });
+  }
+  return { query, buildMs, size: docs.length, stem, strip, fold };
+})();
+
+function highlight(text, hits, max) {
+  const f = SEARCH.fold(text), re = /[a-z0-9]+/g; let m; const ranges = [];
+  while ((m = re.exec(f))) { if (hits.has(SEARCH.stem(m[0]))) ranges.push([m.index, m.index + m[0].length]); }
+  let start = 0, end = text.length;
+  if (max && text.length > max) { start = ranges.length ? Math.max(0, ranges[0][0] - 36) : 0; end = Math.min(text.length, start + max); }
+  const nodes = []; let pos = start;
+  if (start > 0) nodes.push('…');
+  for (const [a, b] of ranges) { if (b <= start || a >= end) continue; const aa = Math.max(a, start), bb = Math.min(b, end);
+    if (aa > pos) nodes.push(text.slice(pos, aa)); nodes.push(el('mark', {}, text.slice(aa, bb))); pos = bb; }
+  if (pos < end) nodes.push(text.slice(pos, end));
+  if (end < text.length) nodes.push('…');
+  return nodes;
+}
+function resultNodes(list, onPick) {
+  return list.map(r => {
+    const title = el('span', {class:'jb-t'}, el('span', {class:'jb-k'}, r.label), ...highlight(r.title, list.hits));
+    const flat = r.body.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+    if (r.kind === 'glossary') return el('div', {class:'jb-g'}, title, el('span', {class:'jb-s'}, flat.slice(0, 200)));
+    if (r.kind === 'tip') return el('div', {class:'jb-g'}, title, el('span', {class:'jb-s'}, ...highlight(flat, list.hits, 260)));
+    const snippet = r.kind === 'card' && !/\S/.test(flat) ? null : el('span', {class:'jb-s'}, ...highlight(flat, list.hits, 130));
+    return el('button', {class:'jb-r', type:'button', onclick:() => onPick(r)}, title, el('span', {class:'jb-m'}, r.sub), snippet);
+  });
+}
+function jumpBox(tid){
+  const wrap = el('div', {class:'jb'});
+  const inp = el('input', {type:'search', placeholder: tid ? 'Search this theme (e.g. police report, DS, refund)' : 'Case already in progress? Search a step (e.g. police report, On Hold, PS reply)', 'aria-label':'Search a step'});
+  const res = el('div', {class:'jb-res' + (tid ? ' scroll' : '')});
+  const draw = () => {
+    const q = inp.value.trim();
+    if (!q){ res.replaceChildren(...(tid ? stepsOf(tid).map(c => el('button', {class:'jb-r', type:'button', onclick:() => jumpTo(c.id)}, el('span', {class:'jb-t'}, c.title), el('span', {class:'jb-m'}, c.type === 'question' ? 'question' : 'step'))) : [])); return; }
+    const list = SEARCH.query(q, {theme: tid, limit: 8});
+    res.replaceChildren(...(list.length ? resultNodes(list, r => jumpTo(r.cardId)) : [el('p', {class:'jb-none'}, 'Nothing found. Try another word, or fewer words.')]));
+  };
+  inp.addEventListener('input', draw);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ const f = res.querySelector('.jb-r'); if (f) f.click(); } });
+  wrap.append(inp, res); draw(); return wrap;
+}
+/* ---- Search overlay: the Search button in the header, or the / key, on any screen */
+(function(){
+  const sov = $('#sov'), sin = $('#sin'), sres = $('#sres'); let sel = -1, last = null;
+  const btns = () => [...sres.querySelectorAll('.jb-r')];
+  const mark = i => { const b = btns(); sel = b.length ? (i + b.length) % b.length : -1; b.forEach((x, k) => x.classList.toggle('on', k === sel)); if (b[sel]) b[sel].scrollIntoView({block:'nearest'}); };
+  const draw = () => {
+    const q = sin.value.trim();
+    if (!q){ sres.replaceChildren(el('p', {class:'jb-none'}, 'Type a word: police report, on hold, refund, DS. Portuguese works too.')); sel = -1; return; }
+    const list = SEARCH.query(q, {limit: 10, prefer: hist.length ? themeOfCard[hist[hist.length - 1].id] : null});
+    sres.replaceChildren(...(list.length ? resultNodes(list, pick) : [el('p', {class:'jb-none'}, 'Nothing found. Try another word, or fewer words.')]));
+    mark(0);
+  };
+  const open = () => { last = document.activeElement; sov.hidden = false; sin.value = ''; draw(); sin.focus(); };
+  const close = () => { sov.hidden = true; if (last && last.focus){ try { last.focus(); } catch(e){} } };
+  function pick(r){ close(); welcomed = true; jumpTo(r.cardId); }
+  $('#srch').addEventListener('click', () => sov.hidden ? open() : close());
+  sov.addEventListener('click', e => { if (e.target === sov) close(); });
+  sin.addEventListener('input', draw);
+  sin.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); mark(sel + 1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); mark(sel - 1); }
+    else if (e.key === 'Enter'){ e.preventDefault(); const b = btns(); if (b[sel]) b[sel].click(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    e.preventDefault(); open();
+  });
+})();
+
+function renderStart(){
+  const b = D.cards.find(c => c.type === 'before'), a = parseAnswer(b.text);
+  const stepNotes = n => D.card_notes.filter(x => x.card === b.id && x.step === n).map(x => noteById[x.note]).filter(Boolean);
+  const steps = el('ol', {class:'steps'}, a.steps.map((s,i) => { const L = el('li', {}, el('div', {class:'st'}, G(s))); for (const n of stepNotes(i+1)) if (n.type === 'say') L.append(sayBlock(n)); const hw = stepNotes(i+1).filter(n => n.type !== 'say'); if (hw.length){ const lp = lupas(hw); L.append(el('div', {class:'row'}, ...lp.chips), ...lp.panels); } return L; }));
+  const special = D.card_notes.filter(x => x.card === b.id && !x.step).map(x => noteById[x.note]).filter(Boolean);
+  const themes = startList();
+  const before = el('details', {class:'before'},
+    el('summary', {}, el('b', {}, b.title), el('span', {}, a.steps.length + ' steps \u25be')),
+    el('div', {class:'bin'}, steps,
+      special.length ? el('details', {class:'more'}, el('summary', {}, 'Special cases (' + special.length + ')'), el('div', {class:'in'}, special.map(n => el('div', {class:'n'}, el('b', {}, n.title), ...noteBlocks(n))))) : null));
+  const g = grp ? D.groups.find(x => x.id === grp) : null;
+  const items = themes.map(x => x.group ? {label:x.group.title, hint:x.group.text, x} : {label:x.theme.title, hint:g ? x.theme.text : (x.theme.cat ? x.theme.cat[0] + ' \u203a ' + x.theme.cat[1] : ''), x});
+  view.replaceChildren(...[
+    g ? null : before,
+    g ? el('h2', {class:'q'}, g.title) : el('h2', {class:'q', style:'margin-top:22px'}, 'What is the customer asking about?'),
+    g ? el('p', {class:'hint'}, g.text + ' ' + g.rule) : null,
+    g ? el('h3', {class:'sub'}, 'What did the customer say?') : null,
+    g ? null : jumpBox(),
+    optsBlock(items, o => pickStart(o.x)),
+    el('p', {class:'kbd', style:'margin-top:10px'}, (items.length > 1 ? 'Keys 1\u2013' + items.length + ' pick an option. ' : 'Key 1 picks it. ') + (g ? 'Esc goes back.' : 'More situations will appear here as they are written.'))].filter(Boolean));
+}
+let bysOpen = false;
+function preBox(th){
+  const st = hist[0].pre || (hist[0].pre = new Set());
+  const box = el('div', {class:'bys'});
+  const items = th.pre.filter(p => !(p.if && !st.has(p.if)) && !(p.unless && st.has(p.unless)));
+  const acts = items.filter(p => p.kind !== 'note'), notes = items.filter(p => p.kind === 'note');
+  if (acts.length){
+    const row = el('div', {class:'bys-flags'}), exp = el('div', {class:'bys-exp'});
+    for (const p of acts){
+      const on = p.kind === 'flag' && st.has(p.sets);
+      const ic = el('span', {class: p.kind === 'flag' ? 'tick' : 'arr', 'aria-hidden':'true'});
+      const b = el('button', {class:'prebtn pill', type:'button', 'aria-pressed':String(on), title:p.hint}, ic, el('span', {}, p.kind === 'flag' ? p.label : p.hint));
+      if (p.kind === 'flag'){
+        b.addEventListener('click', () => {
+          if (st.has(p.sets)) st.delete(p.sets); else st.add(p.sets);
+          for (const q of th.pre){ if (q.kind === 'flag' && ((q.if && !st.has(q.if)) || (q.unless && st.has(q.unless)))) st.delete(q.sets); }
+          box.replaceWith(preBox(th));
+        });
+        if (on) exp.append(el('p', {}, el('b', {}, p.label + ': '), p.hint));
+      } else b.addEventListener('click', () => pickTheme(cardById[p.to]));
+      row.append(b);
+    }
+    box.append(row); if (exp.children.length) box.append(exp);
+  }
+  if (notes.length){
+    const list = el('div', {class:'bys-notes'});
+    for (const p of notes){
+      const d = el('div', {class:'bys-d', hidden:true}, p.hint);
+      const n = el('button', {class:'bys-n', type:'button', 'aria-expanded':'false'}, el('span', {class:'inf', 'aria-hidden':'true'}), el('b', {}, p.label), el('span', {class:'chev', 'aria-hidden':'true'}, '▾'));
+      n.addEventListener('click', () => {
+        const open = d.hidden;
+        list.querySelectorAll('.bys-d').forEach(x => x.hidden = true);
+        list.querySelectorAll('.bys-n').forEach(x => x.setAttribute('aria-expanded', 'false'));
+        d.hidden = !open; n.setAttribute('aria-expanded', String(open));
+      });
+      list.append(el('div', {class:'prenote'}, n, d));
+    }
+    const more = el('details', {class:'bys-more'}, el('summary', {}, 'Before you start (' + notes.length + ')'), list);
+    if (bysOpen) more.open = true;
+    more.addEventListener('toggle', () => { bysOpen = more.open; });
+    box.append(more);
+  }
+  return box;
+}
+const IS_EXT = location.protocol === 'chrome-extension:';
+let welcomed = /[?&#]skip/.test(location.href) || (IS_EXT && (() => { try { return localStorage.getItem('apoloSeen') === '1'; } catch(e){ return false; } })());
+let test = null, lastRun = null, tiv = null;
+const LOGK = 'apoloTestLog';
+function readLog(){ try { return JSON.parse(localStorage.getItem(LOGK) || '[]'); } catch(e){ return []; } }
+function writeLog(a){ try { localStorage.setItem(LOGK, JSON.stringify(a)); return true; } catch(e){ return false; } }
+function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function drawBar(){
+  const bar = $('#tbar');
+  if (!test){ bar.hidden = true; bar.replaceChildren(); clearInterval(tiv); return; }
+  bar.hidden = false;
+  const sec = Math.round((Date.now() - test.t0)/1000);
+  let b = bar.querySelector('b');
+  if (!b){ bar.replaceChildren(el('span', {}, 'TEST \u00b7 ' + test.label), el('b', {}, fmt(sec)), el('button', {type:'button', onclick:() => { test = null; drawBar(); }}, 'Cancel test')); }
+  else b.textContent = fmt(sec);
+}
+function startTest(label){
+  test = {label:label || 'Untitled case', t0:Date.now()}; lastRun = null; welcomed = true; hist = []; grp = null;
+  clearInterval(tiv); $('#tbar').replaceChildren(); drawBar(); tiv = setInterval(drawBar, 500);
+  render(); window.scrollTo({top:0});
+}
+function finishTest(card){
+  const secs = Math.round((Date.now() - test.t0)/1000);
+  const run = {at:new Date().toISOString().slice(0,16).replace('T',' '), label:test.label, secs, steps:hist.length, theme:cardById[hist[0].id].title, answer:card.title};
+  const log = readLog(); log.push(run); run.saved = writeLog(log);
+  test = null; drawBar(); lastRun = run; return run;
+}
+function renderLog(){
+  $('#trail').replaceChildren();
+  const log = readLog(), v = $('#view');
+  const csv = ['date,case,seconds,questions,theme,answer'].concat(log.map(r => [r.at, r.label, r.secs, r.steps, r.theme, r.answer].map(x => '"' + String(x).replace(/"/g, '""') + '"').join(','))).join('\n');
+  const avg = log.length ? Math.round(log.reduce((s,r) => s + r.secs, 0)/log.length) : 0;
+  const cp = el('button', {class:'btn', type:'button'}, 'Copy as CSV'); cp.onclick = () => copyText(csv, cp);
+  const clr = el('button', {class:'btn', type:'button'}, 'Clear log'); clr.onclick = () => { if (clr.dataset.sure){ writeLog([]); renderLog(); } else { clr.dataset.sure = 1; clr.textContent = 'Click again to clear'; } };
+  v.replaceChildren(
+    el('h2', {class:'q'}, 'Test log'),
+    el('p', {class:'hint'}, log.length ? log.length + ' runs \u00b7 average ' + fmt(avg) + '. Compare with the time the same case takes in the current KB.' : 'No runs yet. Start a timed test from the first screen.'),
+    log.length ? el('div', {class:'tscroll'}, el('table', {class:'tlog'}, el('thead', {}, el('tr', {}, ...['Date','Case','Time','Questions','Theme','Answer reached'].map(t => el('th', {}, t)))), el('tbody', {}, ...log.map(r => el('tr', {}, el('td', {class:'n'}, r.at), el('td', {}, r.label), el('td', {class:'n'}, fmt(r.secs)), el('td', {class:'n'}, String(r.steps - 1)), el('td', {}, r.theme), el('td', {}, r.answer)))))) : null,
+    el('p', {class:'kbd'}, 'The log is saved in this browser only.'),
+    el('div', {class:'go', style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px'}, log.length ? cp : null, log.length ? clr : null, el('button', {class:'btn', type:'button', onclick:() => { welcomed = false; render(); }}, 'Back')));
+}
+function renderWelcome(){
+  $('#trail').replaceChildren();
+  const themes = D.cards.filter(c => c.type === 'theme');
+  const row = (k, l, s) => el('div', {class:'opt'}, el('span', {class:'key'}, k), el('span', {}, el('span', {class:'l'}, l), el('span', {class:'s'}, s)));
+  $('#view').replaceChildren(el('div', {class:'welcome'},
+    el('div', {class:'kick'}, 'Customer Service'),
+    el('h2', {class:'q'}, 'Apolo'),
+    el('p', {class:'hint'}, 'Your godly CS guide. It turns the KBs into one question at a time, so you reach the right action without reading the whole article.'),
+    el('h3', {}, 'The problem'),
+    el('p', {class:'wp'}, 'On a call you have around 8 minutes to understand the customer, find the right KB and answer. The KBs are written as policy documents, so finding the answer is often the slowest part.'),
+    el('h3', {}, 'The idea'),
+    el('p', {class:'wp'}, 'Start from what the customer says and what you see in the system. A few quick questions lead to one answer card. Every card comes from a rewritten KB.'),
+    el('h3', {}, 'How to use it'),
+    el('div', {class:'wpair'},
+      el('div', {class:'wc'}, el('small', {}, 'White card'), el('b', {}, 'A question'), el('p', {}, 'Pick the option that matches the case.')),
+      el('div', {class:'wc a'}, el('small', {}, 'Black card'), el('b', {}, 'The answer'), el('p', {}, 'What to do, what to say and the email to send.'))),
+    el('p', {class:'wp', style:'margin-top:12px'}, 'Case already under way? Search or use "Jump to a step" on the next screen and skip the early steps.'),
+    el('h3', {}, 'How to test it'),
+    el('p', {class:'wp'}, 'Run it as if you were on a call. The timer stops when you reach an answer, and every run is saved in the test log, so we can compare it with the current KB.'),
+    (() => { const inp = el('input', {type:'text', id:'tlabel', placeholder:LABEL.testPlaceholder, 'aria-label':'Case to test'}); const go = () => startTest(inp.value.trim()); inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); return el('div', {class:'tform'}, inp, el('button', {class:'btn', type:'button', onclick:go}, 'Start timed test'), el('button', {class:'btn', type:'button', onclick:renderLog}, 'Test log (' + readLog().length + ')')); })(),
+    el('h3', {}, 'Card rules'),
+    el('div', {class:'opts'},
+      row('1', 'Decisions happen in the questions', 'So each answer card only shows what applies to this case.'),
+      row('2', 'It follows the KB', 'The conditions are not shortened. What does not come from a KB is marked as practice.'),
+      row('3', 'Doubts stay visible', el('span', {}, 'What is not confirmed yet shows as ', el('span', {class:'tbcx'}, 'Still to confirm'), '.'))),
+    el('h3', {}, 'What it covers today'),
+    el('p', {class:'meta', style:'margin:0'}, themes.map(t => t.title).join(' \u00b7 ') + '. All under one situation: something went wrong with an order that was paid.'),
+    el('div', {class:'go'},
+      el('button', {class:'next', type:'button', onclick:() => { welcomed = true; try { localStorage.setItem('apoloSeen', '1'); } catch(e){} render(); window.scrollTo({top:0}); }}, 'Start'),
+      el('span', {}, 'Click Apolo, top left, to see this again.'))));
+}
+function render(){
+  drawSess();
+  if (!welcomed){ renderWelcome(); return; }
+  seen = new Set(); openLupa = null; renderTrail();
+  const card = current();
+  if (!card){ renderStart(); return; }
+  const out = optionsFor(card), nodes = [];
+  const first = hist.length === 2 && cardById[hist[0].id].type === 'theme';
+  const th = first ? cardById[hist[0].id] : null;
+  if (th && th.cat) nodes.push(el('div', {class:'cat'}, el('span', {}, 'Categorise the case'), el('b', {}, th.cat[0] + ' › ' + th.cat[1])));
+  const jumped = hist.length === 2 && hist[1].jumped;
+  if (th && th.pre) nodes.push(preBox(th));
+  if (th && !jumped) nodes.push(el('details', {class:'jb-d'}, el('summary', {}, 'Case already in progress? Jump to a step'), jumpBox(th.id)));
+  if (jumped) nodes.push(el('div', {class:'jchip'}, el('b', {}, 'Started mid-case'), el('button', {class:'flt', type:'button', onclick:() => pickTheme(th)}, 'Start from the beginning')));
+  if (card.type === 'question'){
+    nodes.push(el('h2', {class:'q'}, card.title),
+      el('p', {class:'hint'}, /^Where to look:/.test(card.text) ? el('b', {}, 'Where to look: ') : null, G(card.text.replace(/^Where to look:\s*/, ''))),
+      ...D.card_notes.filter(x => x.card === card.id && !x.step).map(x => noteById[x.note]).filter(n => n && n.type === 'say').map(n => el('div', {class:'n'}, /^What to say/.test(n.title) ? null : el('b', {}, n.title), sayBlock(n))),
+      ...[...new Set(D.slots.filter(s => s.card === card.id && !s.step && s.note && tplById[s.note]).map(s => s.note))].map(id => el('details', {class:'more'}, el('summary', {}, 'Email: ' + D.slots.find(s => s.card === card.id && s.note === id).situation), el('div', {class:'in'}, sayBlock(tplById[id])))),
+      optsBlock(out, pickLink), ...plainNotes(card));
+  } else {
+    const a = parseAnswer(card.text);
+    if (test && hist.length > 1) finishTest(card);
+    if (lastRun && lastRun.answer === card.title) nodes.push(el('div', {class:'tdone'}, el('b', {}, fmt(lastRun.secs)), ' \u00b7 ' + (lastRun.steps - 1) + ' questions \u00b7 ' + (lastRun.saved ? 'saved in the test log' : 'could not be saved in this browser'), ' ', el('button', {class:'btn', type:'button', onclick:renderLog}, 'See the log')));
+    const flow = a.steps.length >= 1 && isFlow(card);
+    let nx = null;
+    if (!flow && out.length === 1){ const l = out[0]; nx = el('div', {class:'nx'}, el('button', {class:'next', type:'button', onclick:() => pickLink(l)}, l.label.replace(/^Next:\s*/, '') + ' →'), l.hint ? el('span', {class:'nh'}, l.hint) : null); }
+    else if (!flow && !out.length) nx = el('div', {class:'nx'}, el('button', {class:'next', type:'button', onclick:toStart}, 'Another case ↺'));
+    nodes.push(el('div', {class:'head'}, el('h2', {class:'q'}, card.title), nx),
+      card.cat && !first ? el('p', {class:'meta'}, card.cat[0] + ' › ' + card.cat[1] + (a.dest ? ' · Goes to: ' + a.dest : '')) : (a.dest ? el('p', {class:'meta'}, 'Goes to: ' + a.dest) : null),
+      flow ? flowSteps(card, a) : stepsList(card, a),
+      a.steps.length >= 1 ? el('p', {class:'meta', style:'margin:8px 0 0'}, el('button', {class:'flt', type:'button', onclick:() => { flowOn[card.id] = !flow; render(); }}, flow ? 'Show all steps at once' : 'Show the step-by-step view')) : null);
+    const refBits = [];
+    if (a.why) refBits.push(el('details', {class:'more'}, el('summary', {}, 'Why'), el('div', {class:'in'}, G(a.why))));
+    if (a.stuck) refBits.push(el('p', {class:'stuck'}, el('b', {}, 'If it stays stuck: '), G(a.stuck)));
+    refBits.push(...plainNotes(card));
+    nodes.push(closingBlock());
+    if (flow && refBits.length) nodes.push(el('details', {class:'refd'}, el('summary', {}, 'Reference'), ...refBits)); else nodes.push(...refBits);
+    if (out.length > 1) nodes.push(optsBlock(out, pickLink));
+    const srcs = new Map(); for (const x of D.card_notes.filter(x => x.card === card.id)){ const n = noteById[x.note]; if (n && n.src) srcs.set(n.src[0], n.src); }
+    if (srcs.size) nodes.push(el('p', {class:'src'}, el('b', {}, 'Source: '), [...srcs.values()].map(s => 'KB ' + s[0] + ' ' + s[1] + ' (v' + s[2] + ')').join(' \u00b7 ')));
+  }
+  const fbHolder = el('div', {});
+  nodes.push(el('div', {class:'nav'}, el('button', {class:'btn', type:'button', onclick:back}, 'Back'), el('button', {class:'flt', type:'button', onclick:() => { fbHolder.firstChild ? fbHolder.replaceChildren() : fbHolder.append(feedbackBox()); }}, 'Report a problem'),
+    el('span', {class:'kbd'}, (out.length > 1 ? 'Keys 1–' + out.length + ' pick an option' : out.length ? 'Key 1 continues' : '') + (out.length ? ' · ' : '') + 'Esc goes back')));
+  nodes.push(fbHolder);
+  view.replaceChildren(...nodes.filter(Boolean));
+}
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!welcomed) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'Escape'){ back(); return; }
+  if (/^[1-9]$/.test(e.key)){
+    const card = current(), i = +e.key - 1;
+    if (!card){ const th = startList(); if (th[i]) pickStart(th[i]); }
+    else { const out = optionsFor(card); if (out[i]) pickLink(out[i]); }
+  }
+});
+(function(){
+  const b = $('#dens'); let on = IS_EXT;
+  try { const v = localStorage.getItem('apoloCompact'); if (v !== null) on = v === '1'; } catch(e){}
+  const apply = () => { document.documentElement.classList.toggle('compact', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Roomy' : 'Compact'; };
+  b.onclick = () => { on = !on; try { localStorage.setItem('apoloCompact', on ? '1' : '0'); } catch(e){} apply(); };
+  apply();
+})();
+/* ---------- channel (voice/email or chat) and three chat sessions ---------- */
+let channel = 'voice';
+try { if (localStorage.getItem('apoloChannel') === 'chat') channel = 'chat'; } catch(e){}
+const SN = 3, sess = Array.from({length:SN}, () => ({hist:[], grp:null, flowSt:{}, flowOn:{}, note:'', t0:null}));
+let curS = 0, sessTick = null;
+const sessBox = $('#sess'), tabsEl = el('div', {class:'stabs'}), noteTa = el('textarea', {class:'snote', rows:'3', placeholder:'Notes for this chat. Kept only while this page is open. No customer data, please.', 'aria-label':'Notes for this chat'});
+noteTa.addEventListener('input', () => { sess[curS].note = noteTa.value; });
+sessBox.append(tabsEl, el('details', {class:'snd'}, el('summary', {}, 'Notes for this chat'), noteTa));
+const quick = D.notes.filter(n => n.scope === 'global' && n.type === 'say' && n.moment && n.moment !== 'internal');
+if (quick.length){
+  const QG = {hold:'Hold', back:'Back', noreply:'No reply', insist:'Insists', close:'Close'};
+  const groups = Object.keys(QG).filter(k => quick.some(n => n.moment === k)).concat([...new Set(quick.map(n => n.moment))].filter(k => !QG[k]));
+  let qsel = groups[0];
+  const chips = el('div', {class:'qchips'}), qb = el('div', {class:'qbody'}), qd = el('details', {class:'snd'}, el('summary', {}, 'Quick replies for any chat'), chips, qb);
+  const qdraw = () => {
+    chips.replaceChildren(...groups.map(g => el('button', {class:'qchip', type:'button', 'aria-pressed':String(g === qsel), onclick:() => { qsel = g; qdraw(); }}, QG[g] || g)));
+    qb.replaceChildren(...quick.filter(n => n.moment === qsel).map(n => el('div', {class:'n'}, el('span', {class:'qcap'}, n.title.replace(/^What to say:\s*/, '')), sayBlock(n))));
+  };
+  qd.addEventListener('toggle', () => { if (qd.open) qdraw(); });
+  sessBox.append(qd);
+}
+function sessLabel(i){
+  const s = i === curS ? {hist, grp} : sess[i];
+  const th = s.hist.length ? cardById[s.hist[0].id] : null;
+  const w = sess[i].t0 ? ' · ' + fmt(Math.round((Date.now() - sess[i].t0)/1000)) : '';
+  return 'Chat ' + (i+1) + (th ? ' · ' + th.title : '') + w;
+}
+function drawSess(){
+  const on = channel === 'chat' && welcomed;
+  sessBox.hidden = !on; clearInterval(sessTick);
+  if (!on) return;
+  const s = sess[curS];
+  if (hist.length && !s.t0) s.t0 = Date.now();
+  if (!hist.length && !grp) s.t0 = null;
+  tabsEl.replaceChildren(...sess.map((_, i) => el('button', {class:'stab', type:'button', 'aria-pressed':String(i === curS), onclick:() => switchS(i)}, sessLabel(i))));
+  sessTick = setInterval(() => { [...tabsEl.children].forEach((b, i) => { b.textContent = sessLabel(i); }); }, 1000);
+}
+/* In chat mode every answer card ends with the closing lines that apply to any chat (anything else, the survey). */
+function closingBlock(){
+  if (channel !== 'chat') return null;
+  const cl = D.notes.filter(n => n.scope === 'global' && n.type === 'say' && n.moment === 'close');
+  if (!cl.length) return null;
+  return el('details', {class:'more closing'}, el('summary', {}, 'Closing the chat'), el('div', {class:'in'}, cl.map(n => el('div', {class:'n'}, el('span', {class:'qcap'}, n.title.replace(/^What to say:\s*/, '')), sayBlock(n)))));
+}
+function switchS(i){
+  if (i === curS) return;
+  const s = sess[curS]; s.hist = hist; s.grp = grp; s.flowSt = flowSt; s.flowOn = flowOn;
+  curS = i; const n = sess[i]; hist = n.hist; grp = n.grp; flowSt = n.flowSt; flowOn = n.flowOn; noteTa.value = n.note;
+  render(); window.scrollTo({top:0});
+}
+(function(){
+  const b = $('#chan');
+  const apply = () => { b.setAttribute('aria-pressed', String(channel === 'chat')); b.textContent = channel === 'chat' ? 'Chat on' : 'Chat'; };
+  b.onclick = () => { channel = channel === 'chat' ? 'voice' : 'chat'; try { localStorage.setItem('apoloChannel', channel); } catch(e){} apply(); render(); };
+  apply();
+})();
+$('#logo').onclick = () => { welcomed = false; hist = []; grp = null; render(); window.scrollTo({top:0}); };
+render();
+
+(function(){
+  const sw = document.getElementById('scr');
+  try { if (localStorage.getItem('scriptsOpen') === '1'){ document.body.classList.add('scripts-open'); sw.setAttribute('aria-pressed','true'); } } catch(e){}
+  sw.addEventListener('click', () => {
+    const on = document.body.classList.toggle('scripts-open'); sw.setAttribute('aria-pressed', String(on));
+    try { localStorage.setItem('scriptsOpen', on ? '1' : '0'); } catch(e){}
+  });
+})();
+
+(function(){ const m = document.getElementById('meta'); if (m && D.meta) m.textContent = D.meta.release + ' \u00b7 ' + D.meta.built; })();
+
+</script>
+</body>
+</html>

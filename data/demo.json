@@ -1,0 +1,465 @@
+{
+ "cards": [
+  {
+   "id": 1,
+   "type": "theme",
+   "title": "Delivery problems",
+   "text": "Late parcels, parcels marked delivered but missing, and parcels the carrier lost.",
+   "cat": null,
+   "override": null,
+   "pre": []
+  },
+  {
+   "id": 2,
+   "type": "question",
+   "title": "What is wrong with the delivery?",
+   "text": "Where to look: The order page, Shipping tab",
+   "cat": null,
+   "override": null
+  },
+  {
+   "id": 3,
+   "type": "question",
+   "title": "What does the carrier tracking say?",
+   "text": "Where to look: Carrier tracking, last scan",
+   "cat": null,
+   "override": null
+  },
+  {
+   "id": 4,
+   "type": "question",
+   "title": "What is wrong with the item?",
+   "text": "Where to look: The customer message and the photos",
+   "cat": null,
+   "override": null
+  },
+  {
+   "id": 5,
+   "type": "answer",
+   "title": "Apologise and give a new delivery estimate",
+   "text": "1. Read the new estimate in the carrier tracking.\n2. Tell the customer the new estimate with the **new estimate message**.\nWhy: The parcel is still moving, so the carrier knows the date best.\nDestination: Customer",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "the parcel is late but still moving",
+    "where is my order",
+    "delivery is taking longer than expected"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "answer",
+   "title": "Open a delivered-not-received investigation",
+   "text": "1. Ask the customer to check with neighbours and the building.\n2. If it is still missing after <<lost_wait>>, open the investigation.\n3. Tell the customer the next update date with the **investigation message**.\nWhy: A delivered scan can be a mistake, and the carrier must prove delivery.\nDestination: Carrier team",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "tracking says delivered but I have nothing",
+    "parcel marked as delivered not received",
+    "delivered to the wrong address"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "answer",
+   "title": "Replace or refund once the carrier confirms the loss",
+   "text": "1. Check that the carrier has confirmed the parcel is lost.\n2. Offer a replacement or a refund. The customer chooses.\n3. Write the outcome in the case.\nWhy: A refund or replacement is only allowed once the loss is confirmed.\nIf it stays stuck: Ask your lead to chase the carrier.\nDestination: Customer",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "parcel is lost",
+    "the carrier lost my order",
+    "never arrived and carrier confirmed loss"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "answer",
+   "title": "Arrange a free return and send the right item",
+   "text": "1. Check the item received against the order.\n2. Send a free return label.\n3. Ship the correct item when the return is scanned.\nWhy: The mistake is ours, so the customer should not pay for the fix.\nDestination: Customer",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "wrong item received",
+    "I received something I did not order",
+    "customer got the wrong size"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "answer",
+   "title": "Ask for photos, then replace the item",
+   "text": "1. Ask for one photo of the box and one photo of the item.\n2. Replace the item. No return is needed.\n3. Write the photo names in the case.\nWhy: Damage on the box shows it happened in transit.\nDestination: Customer",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "the item arrived broken",
+    "damaged box and damaged item",
+    "parcel crushed in transit"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "answer",
+   "title": "Ask your lead before you promise anything",
+   "text": "1. Ask the customer for one photo of the item.\n2. Do not promise a replacement or a refund yet.\n3. Ask your lead which rule applies.\nWhy: No article covers damage that is not visible on the box.\nTo confirm: Which rule applies to damage that is not visible on the box.\nDestination: Lead",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "item is damaged but the box is fine",
+    "damaged inside the packaging",
+    "hidden damage"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "before",
+   "title": "Before you start",
+   "text": "1. Open the order page and check the customer name.\n2. Open the carrier tracking from the Shipping tab.",
+   "cat": null,
+   "override": null
+  },
+  {
+   "id": 12,
+   "type": "theme",
+   "title": "Item problems",
+   "text": "The parcel arrived, but the item is damaged or is the wrong one.",
+   "cat": null,
+   "override": null,
+   "pre": []
+  },
+  {
+   "id": 13,
+   "type": "answer",
+   "title": "Open a carrier inquiry",
+   "text": "1. Open a carrier inquiry from the Shipping tab.\n2. Tell the customer the inquiry is open with the **inquiry message**.\nWhy: No movement for <<late_limit>> means the carrier must look for it.\nIf it stays stuck: Treat it as lost after <<lost_wait>> without news.\nDestination: Carrier team",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "no tracking update for days",
+    "parcel stuck at the same scan",
+    "carrier has not moved my parcel"
+   ]
+  },
+  {
+   "id": 14,
+   "type": "question",
+   "title": "Is the damage visible on the outside of the box?",
+   "text": "Where to look: The photos the customer sent",
+   "cat": null,
+   "override": null
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Start",
+   "order": 1,
+   "hint": "Delivery",
+   "sets": null
+  },
+  {
+   "from": 12,
+   "to": 4,
+   "label": "Start",
+   "order": 1,
+   "hint": "Item",
+   "sets": null
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "It is late",
+   "order": 1,
+   "hint": "Tracking",
+   "sets": null
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "label": "It says delivered but the customer has nothing",
+   "order": 2,
+   "hint": "Delivered",
+   "sets": null
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "label": "The carrier says the parcel is lost",
+   "order": 3,
+   "hint": "Lost",
+   "sets": null
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "Still moving",
+   "order": 1,
+   "hint": "In transit",
+   "sets": null
+  },
+  {
+   "from": 3,
+   "to": 13,
+   "label": "No movement for <<late_limit>> or more",
+   "order": 2,
+   "hint": "Stuck",
+   "sets": null
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "label": "The item is damaged",
+   "order": 1,
+   "hint": "Damage",
+   "sets": null
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "label": "It is not the item that was ordered",
+   "order": 2,
+   "hint": "Wrong item",
+   "sets": null
+  },
+  {
+   "from": 14,
+   "to": 9,
+   "label": "Yes, the box is damaged",
+   "order": 1,
+   "hint": "Box",
+   "sets": null
+  },
+  {
+   "from": 14,
+   "to": 10,
+   "label": "No, only the item",
+   "order": 2,
+   "hint": "Item",
+   "sets": null
+  }
+ ],
+ "notes": [
+  {
+   "id": 1,
+   "title": "Carrier tracking",
+   "type": "how",
+   "text": "Where: Order page, Shipping tab, Track parcel\nTip: Read the last scan, not the estimate",
+   "check": false,
+   "media": ""
+  },
+  {
+   "id": 2,
+   "title": "Carrier inquiry form",
+   "type": "how",
+   "text": "Where: Order page, Shipping tab, Open inquiry\nTip: Add the tracking number and the date of the last scan",
+   "check": false,
+   "media": ""
+  },
+  {
+   "id": 3,
+   "title": "Return label",
+   "type": "how",
+   "text": "Where: Order page, Actions, Free return label\nTip: Send it by email, not only in the chat",
+   "check": false,
+   "media": ""
+  },
+  {
+   "id": 4,
+   "title": "What to say: a new estimate",
+   "type": "say",
+   "text": "I am sorry your order is late. The carrier now estimates delivery by the date shown in the tracking, and I will keep an eye on it for you.",
+   "check": false,
+   "media": "",
+   "moment": "update",
+   "src": [
+    "D-101",
+    "Delivery delays",
+    3
+   ]
+  },
+  {
+   "id": 5,
+   "title": "What to say: the inquiry is open",
+   "type": "say",
+   "text": "Thank you for waiting. I have opened an inquiry with the carrier because your parcel has not moved. I will update you as soon as they reply.",
+   "check": false,
+   "media": "",
+   "moment": "hold",
+   "src": [
+    "D-102",
+    "Stuck parcels",
+    2
+   ]
+  },
+  {
+   "id": 6,
+   "title": "What to say: the investigation",
+   "type": "say",
+   "text": "Thank you for checking with your neighbours. I have opened an investigation with the carrier and I will write to you again with an update.",
+   "check": false,
+   "media": "",
+   "moment": "update",
+   "src": [
+    "D-104",
+    "Delivered, not received",
+    2
+   ]
+  },
+  {
+   "id": 7,
+   "title": "What to say: the return label",
+   "type": "say",
+   "text": "I am sorry you received the wrong item. I have sent you a free return label, and I will ship the right item as soon as the return is scanned.",
+   "check": false,
+   "media": "",
+   "moment": "problem",
+   "src": [
+    "D-120",
+    "Wrong item",
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "title": "What to say: damage in transit",
+   "type": "say",
+   "text": "I am sorry the item arrived damaged. Could you send me one photo of the box and one of the item? I will arrange a replacement straight away.",
+   "check": false,
+   "media": "",
+   "moment": "ask",
+   "src": [
+    "D-130",
+    "Damaged in transit",
+    2
+   ]
+  },
+  {
+   "id": 9,
+   "title": "What to say: checking with the team",
+   "type": "say",
+   "text": "Thank you for the details. I am checking the next step with my team, and I will come back to you shortly.",
+   "check": false,
+   "media": "",
+   "moment": "hold"
+  },
+  {
+   "id": 10,
+   "title": "Closing line for any chat",
+   "type": "say",
+   "text": "Thank you for chatting with me. Is there anything else I can help you with today?",
+   "check": false,
+   "media": "",
+   "moment": "close",
+   "scope": "global"
+  }
+ ],
+ "templates": [],
+ "card_notes": [
+  {
+   "card": 5,
+   "note": 1,
+   "order": 1,
+   "step": 1
+  },
+  {
+   "card": 5,
+   "note": 4,
+   "order": 1,
+   "step": 2
+  },
+  {
+   "card": 13,
+   "note": 2,
+   "order": 1,
+   "step": 1
+  },
+  {
+   "card": 13,
+   "note": 5,
+   "order": 1,
+   "step": 2
+  },
+  {
+   "card": 6,
+   "note": 2,
+   "order": 1,
+   "step": 2
+  },
+  {
+   "card": 6,
+   "note": 6,
+   "order": 1,
+   "step": 3
+  },
+  {
+   "card": 8,
+   "note": 3,
+   "order": 1,
+   "step": 2
+  },
+  {
+   "card": 8,
+   "note": 7,
+   "order": 1,
+   "step": 3
+  },
+  {
+   "card": 9,
+   "note": 8,
+   "order": 1,
+   "step": 1
+  },
+  {
+   "card": 10,
+   "note": 9,
+   "order": 1,
+   "step": 3
+  },
+  {
+   "card": 7,
+   "note": 1,
+   "order": 1,
+   "step": 1
+  }
+ ],
+ "slots": [],
+ "glossary": [
+  {
+   "term": "lupa",
+   "meaning": "a lookup: a small panel with the detail, so the step stays short"
+  },
+  {
+   "term": "carrier inquiry",
+   "meaning": "a request to the delivery company to find a parcel"
+  },
+  {
+   "term": "last scan",
+   "meaning": "the most recent time the carrier scanned the parcel"
+  }
+ ],
+ "lookups": {},
+ "meta": {
+  "built": "demo",
+  "sheet": "Demo data (Maison Demo, invented)",
+  "release": "Demo",
+  "build": "demo",
+  "vars": {
+   "late_limit": "3 working days",
+   "lost_wait": "2 working days"
+  }
+ },
+ "groups": [
+  {
+   "id": 1,
+   "title": "Orders",
+   "text": "Fictional shop. Invented articles and rules.",
+   "rule": "",
+   "themes": [
+    1,
+    12
+   ]
+  }
+ ]
+}

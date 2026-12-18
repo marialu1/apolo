@@ -1,0 +1,44 @@
+[
+ {
+  "q": "the parcel is late but still moving",
+  "expect": [
+   5
+  ]
+ },
+ {
+  "q": "tracking says delivered but I have nothing",
+  "expect": [
+   6
+  ]
+ },
+ {
+  "q": "carrier lost my order",
+  "expect": [
+   7
+  ]
+ },
+ {
+  "q": "I received something I did not order",
+  "expect": [
+   8
+  ]
+ },
+ {
+  "q": "the item arrived broken",
+  "expect": [
+   9
+  ]
+ },
+ {
+  "q": "damaged inside but the box is fine",
+  "expect": [
+   10
+  ]
+ },
+ {
+  "q": "no tracking update for days",
+  "expect": [
+   13
+  ]
+ }
+]

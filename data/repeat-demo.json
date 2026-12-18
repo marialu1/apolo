@@ -1,0 +1,9 @@
+{
+ "meta": {"name": "Neutral demo repeated-question book", "status": "example only: a real company keeps its own, privately"},
+ "require_asks": [],
+ "allow_repeat": [],
+ "similar": {"title_identical": true, "options_overlap_min": 0.6, "severity": "warn"},
+ "allow_similar": [],
+ "same_steps": true,
+ "same_steps_min_words": 6
+}

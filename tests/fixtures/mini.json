@@ -1,0 +1,138 @@
+{
+ "cards": [
+  {
+   "id": 1,
+   "type": "theme",
+   "title": "Demo theme",
+   "text": "A fictional theme to show how the guide works.",
+   "cat": null,
+   "override": null,
+   "pre": []
+  },
+  {
+   "id": 2,
+   "type": "question",
+   "title": "What does the customer want?",
+   "text": "Where to look: The customer's message",
+   "cat": null,
+   "override": null
+  },
+  {
+   "id": 3,
+   "type": "answer",
+   "title": "Send the information",
+   "text": "1. Look up the information in the demo note.\n2. Tell the customer with the **demo message**.\nWhy: This is a demo answer card.\nDestination: Customer",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "the customer just wants the information",
+    "how do I send the information to the customer"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "before",
+   "title": "Before you start",
+   "text": "1. Open the case.\n2. Check the customer name.",
+   "cat": null,
+   "override": null
+  },
+  {
+   "id": 4,
+   "type": "answer",
+   "title": "Ask for more details",
+   "text": "1. Ask the customer for more details.\n2. Write what you learned in the case.\nWhy: This is another demo answer card.\nDestination: Customer",
+   "cat": null,
+   "override": null,
+   "situations": [
+    "the customer did not give enough details",
+    "I need more details from the customer"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "Start",
+   "order": 1,
+   "hint": "Demo",
+   "sets": null
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "The customer asks for information",
+   "order": 1,
+   "hint": "Demo",
+   "sets": null
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "label": "The customer gives no details",
+   "order": 2,
+   "hint": "Demo",
+   "sets": null
+  }
+ ],
+ "notes": [
+  {
+   "id": 1,
+   "title": "Demo lookup",
+   "type": "how",
+   "text": "Where: In the demo system\nTip: A lookup (lupa) holds the detail so the step stays short",
+   "check": false,
+   "media": ""
+  },
+  {
+   "id": 2,
+   "title": "What to say: the demo message",
+   "type": "say",
+   "text": "Hello! Here is the information you asked for.",
+   "check": false,
+   "media": "",
+   "moment": "update"
+  }
+ ],
+ "templates": [],
+ "card_notes": [
+  {
+   "card": 3,
+   "note": 1,
+   "order": 1,
+   "step": 1
+  },
+  {
+   "card": 3,
+   "note": 2,
+   "order": 1,
+   "step": 2
+  }
+ ],
+ "slots": [],
+ "glossary": [
+  {
+   "term": "lupa",
+   "meaning": "a lookup: a small panel with the detail, so the step stays short"
+  }
+ ],
+ "lookups": {},
+ "meta": {
+  "built": "demo",
+  "sheet": "Demo data",
+  "release": "Demo",
+  "build": "demo"
+ },
+ "groups": [
+  {
+   "id": 1,
+   "title": "Demo",
+   "text": "Fictional data only.",
+   "rule": "",
+   "themes": [
+    1
+   ]
+  }
+ ]
+}
