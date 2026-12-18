@@ -39,7 +39,7 @@ flowchart LR
 | **Data validation and quality gates**: rules that came from real bugs | [`tools/validate_data.py`](tools/validate_data.py), [`tests/test_validate.py`](tests/test_validate.py) |
 | **Language checks**: plain language, repeated questions, tone of voice, each driven by a JSON book | [`tools/plain_lint.py`](tools/plain_lint.py), [`tools/repeat_lint.py`](tools/repeat_lint.py), [`tools/voice_lint.py`](tools/voice_lint.py) |
 | **Test automation**: random walks through the guide in a real browser (Playwright), and a search-quality evaluation | [`tests/walk_all_paths.js`](tests/walk_all_paths.js), [`tests/search_eval.js`](tests/search_eval.js) |
-| **Build pipeline and CI**: data in, validated guide out, on every push | [`tools/build.py`](tools/build.py), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| **Build pipeline**: data in, validated guide out, one command (`npm test`) | [`tools/build.py`](tools/build.py), [`package.json`](package.json) |
 | **Visualisation**: a diagram of the guide generated from the data and compared with the diagram of the source | [`tools/mermaid_from_D.py`](tools/mermaid_from_D.py) |
 | **Decisions**: why things are the way they are | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 
@@ -51,7 +51,7 @@ flowchart LR
 | Build and checks | Python 3 (standard library only) |
 | Browser tests | Node.js, Playwright |
 | Diagrams and docs | Mermaid, Markdown |
-| Delivery | Git, GitHub Actions |
+| Delivery | Git |
 
 ## Quick start
 ```bash
