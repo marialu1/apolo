@@ -7,7 +7,7 @@
   <img src="docs/img/demo-answer.png" width="300" alt="An answer card with steps, a lookup and the next step">
 </p>
 
-**[Open the live demo](https://marialu1.github.io/apolo-pilot-demo/demo/)** · every shop, article and rule in it is invented. This repository holds the engine, the method, the checks and a fictional demo. It holds no organisation's content and no customer data.
+**[Open the live demo](https://marialu1.github.io/apolo/demo/)** · every shop, article and rule in it is invented. This repository holds the engine, the method, the checks and a fictional demo. It holds no organisation's content and no customer data.
 
 ## The problem
 Policy articles are long, written as documents instead of steps, and they change. An agent in the middle of a case needs the right action, who it goes to, the steps and the words to use.
@@ -74,3 +74,9 @@ npm run build:demo               # writes demo/index.html
 
 ## How this was built
 Designed and directed by **Maria Luís Martins**: the problem, the rules, the structure and the method. **Claude Code** wrote most of the code and tests under her direction, and every change was reviewed against the source before it counted.
+
+## License
+MIT, see [LICENSE](LICENSE).
+
+## More
+Portfolio and the other projects: [dominatedbycline.github.io](https://dominatedbycline.github.io) · [GitHub](https://github.com/marialu1) · [LinkedIn](https://www.linkedin.com/in/marialuismartins)
